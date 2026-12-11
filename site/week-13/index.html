@@ -1,0 +1,1251 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Hot Rod Week 13 Breakdown</title>
+<meta name="claude:search" content="A fantasy football league newsletter for Week 13 with a Week 14 playoff preview. Readers tap through tabs for the playoff picture, weekly awards, standings, storylines, records and an interactive playoff lab with a scenario builder. Styled like a sports section with red accents, tables and seed grids.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,800;0,900;1,800;1,900&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: light newsprint page matching the PDF breakdowns; white masthead with red rule, sticky section nav, one section at a time */
+:root{
+  --bg:#f4f3ef; --card:#ffffff; --ink:#1d1d1f; --muted:#5f6168; --line:#e2e0da; --rule:#1d1d1f;
+  --accent:#c8102e; --accent-ink:#ffffff; --mast:#ffffff; --mast-ink:#1d1d1f; --mast-muted:#5f6168;
+  --win:#13753f; --lose:#b3202a; --track:#ecebe6; --pick:#fdf0f1; --faint:#d6d4cd;
+  --stake:#f7e7a6; --side:#dfe3ec;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  --display:"Poppins","Helvetica Neue",Arial,sans-serif; --serif:"Playfair Display",Georgia,"Times New Roman",serif; --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.gut{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* masthead */
+.mast{background:var(--mast);color:var(--mast-ink);border-bottom:4px solid var(--accent)}
+.mast .gut{padding-block:22px 20px;display:grid;gap:6px}
+.kicker{font:700 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--mast-muted)}
+.kicker b{color:var(--accent);font-weight:700}
+h1{font:700 clamp(32px,6vw,52px)/1 var(--display);text-transform:uppercase;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.dek{margin:0;color:var(--mast-muted);max-width:68ch;font-size:15px}
+.byline{font-size:12px;color:var(--mast-muted);letter-spacing:.02em}
+
+/* section nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.top .gut{display:flex;align-items:center;gap:12px}
+nav{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:15px 14px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.pickpill{font:500 13px var(--body);white-space:nowrap;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pickpill button{font:700 12px var(--display);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:3px;padding:4px 10px;cursor:pointer}
+
+/* page body */
+.main{padding-block:28px 56px;display:grid;gap:28px}
+.view{display:grid;gap:18px}
+.view>h2{display:flex;align-items:center;gap:16px;justify-content:center;text-align:center;font:700 clamp(26px,4.5vw,38px)/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0;text-wrap:balance}
+.view>h2::before,.view>h2::after{content:"";flex:1;height:2px;background:var(--rule);max-width:240px;min-width:24px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+.view>.hint{text-align:center;max-width:66ch;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.seg button{font:700 13px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+
+/* matchup cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.game{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;display:grid;min-width:0}
+.gtitle{padding:12px 14px 10px;text-align:center;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.gtitle .mu{font:700 19px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;overflow-wrap:anywhere}
+.gtitle .mu .rank{color:var(--accent);margin-right:8px}
+.gtitle .mu .vs{color:var(--muted);font-weight:500;text-transform:none;margin:0 4px}
+.stake{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.stake b{color:var(--ink);font-weight:700}
+.gbody{padding:12px 14px 14px;display:grid;gap:10px}
+.wp{display:flex;height:24px;border-radius:2px;overflow:hidden;font:700 12px var(--display);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.wp span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;min-width:0}
+.wp .a{background:var(--ink);color:var(--card)}
+.wp .h{background:var(--track);color:var(--ink);justify-content:flex-end;flex:1}
+.wplab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+.team{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:10px 12px;cursor:pointer;font:inherit}
+.team:hover{border-color:var(--ink)}
+.team[aria-pressed="true"]{background:var(--pick);border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.team.lost{opacity:.5}
+.tname{font:700 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.01em;min-width:0;overflow-wrap:anywhere}
+.tname small{display:block;font:400 12px var(--body);text-transform:none;letter-spacing:0;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.swing{justify-self:end;text-align:right;font:700 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.swing small{display:block;font:500 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.range{grid-column:1/-1;position:relative;height:6px;background:var(--track);border-radius:1px}
+.range i{position:absolute;top:0;bottom:0;background:var(--ink);border-radius:1px}
+.range i::before,.range i::after{content:"";position:absolute;top:-3px;bottom:-3px;width:3px}
+.range i::before{left:0;background:var(--lose)}
+.range i::after{right:0;background:var(--win)}
+.nums{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nums .w{color:var(--win);font-weight:700}.nums .l{color:var(--lose);font-weight:700}
+.proj{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:10px}
+.proj b{color:var(--ink);font-weight:700}
+
+/* tables */
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:700 11px var(--display);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--card)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:hover td{background:var(--track)}
+tr:last-child td{border-bottom:0}
+tr.cut td{border-bottom:2px solid var(--accent)}
+tr.me td{font-weight:700}
+.d{font-size:11.5px;margin-left:6px;font-weight:700}.up{color:var(--win)}.down{color:var(--lose)}
+.seedgrid th:first-child,.seedgrid td:first-child{text-align:left}
+.seedgrid td.s{width:44px;min-width:44px;text-align:center;font-size:12px;padding:7px 2px;border-left:1px solid var(--line)}
+.seedgrid th.s{text-align:center;padding:9px 2px}
+.seedgrid .cut6{border-right:2px solid var(--accent)}
+
+/* rooting */
+.panel{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:16px;display:grid;gap:12px;min-width:0}
+.row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.row2 label{font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+select{font:500 15px var(--body);padding:8px 10px;border-radius:2px;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+.apply{font:700 13px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:2px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.roots{display:grid}
+.root{display:grid;grid-template-columns:1fr auto auto;gap:2px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.root:first-child{border-top:0}
+.root .g{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;grid-column:1/-1}
+.root .for{font:700 17px var(--display);text-transform:uppercase;letter-spacing:.01em;min-width:0;overflow-wrap:anywhere}
+.root .v{text-align:right;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.root .v b{display:block;font:700 22px/1 var(--display);color:var(--ink);letter-spacing:0}
+.root.own .for{color:var(--accent)}
+.root.meh .for{color:var(--muted);font-weight:500}
+.root .rip{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}.root .rip b{color:var(--ink);font-weight:600}.root .rip .up{color:var(--win)}.root .rip .dn{color:var(--lose)}
+
+/* bracket */
+.bracket{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.slot{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:12px 14px;display:grid;gap:8px;min-width:0;align-content:start}
+.slot h3{margin:0 0 2px;font:700 18px var(--display);text-transform:uppercase;letter-spacing:.02em}
+.slot h3 small{font:500 11px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-left:8px}
+.opt{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
+.opt span:first-child{min-width:0;overflow-wrap:anywhere}
+.opt span:last-child{color:var(--muted)}
+.opt:first-of-type{font-weight:700}
+.opt:first-of-type span:last-child{color:var(--ink)}
+
+/* luck */
+.lbar{position:relative;height:8px;width:140px;background:var(--track);display:inline-block;vertical-align:middle}
+.lbar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.lbar i{position:absolute;top:0;bottom:0}
+.lucky{background:var(--win)}.unlucky{background:var(--lose)}
+
+/* trend chart */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip2{font:500 13px var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:6px 12px 6px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip2 .dot{width:10px;height:10px;border-radius:50%;background:var(--faint)}
+.chip2[aria-pressed="true"]{border-color:var(--ink);font-weight:700}
+.chartbox{position:relative;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:10px 4px 4px}
+.chartbox svg{display:block;width:100%;height:auto}
+.chartbox text{font:12px var(--body);fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);border-radius:2px;padding:8px 10px;font-size:12.5px;font-variant-numeric:tabular-nums;display:grid;gap:3px;min-width:160px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.tip b{font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+
+/* notes */
+.notes{color:var(--muted);font-size:13px;max-width:76ch;margin:0 auto;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:18px}
+.notes p{margin:0}
+.notes strong{color:var(--ink);font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase}
+
+.ptable td.rg,.ptable th.rg{text-align:left;min-width:220px}
+.rbar{position:relative;height:10px;background:var(--track);width:100%;min-width:200px}
+.rbar i{position:absolute;top:0;bottom:0;background:var(--faint)}
+.rbar b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+.rlab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
+.ptable tr.lead td{font-weight:700}
+.ptsroot{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:6px}
+.ptsroot h3{margin:0;font:700 16px var(--display);text-transform:uppercase;letter-spacing:.04em}
+.ptsroot p{margin:0;color:var(--muted);font-size:14px}
+
+.rbar.sm{display:none}
+.navwrap{position:relative;flex:1;min-width:0;display:flex}
+.navwrap::after{content:"";position:absolute;right:0;top:0;bottom:3px;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--card))}
+.chartbox svg{touch-action:pan-y}
+button,a{-webkit-tap-highlight-color:transparent}
+
+.subhead{margin:10px 0 0;text-align:center;font:700 20px var(--display);text-transform:uppercase;letter-spacing:.06em}
+.htable{min-width:0}
+.htable th,.htable td{white-space:normal}
+.htable th:nth-child(2),.htable td:nth-child(2){text-align:left}
+.htable th:first-child,.htable td:first-child{text-align:left}
+.htable tr.now td{font-weight:700;background:var(--pick)}
+
+.labtag{text-align:center;font:700 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:-8px}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;padding-bottom:2px}
+.subnav::-webkit-scrollbar{display:none}
+@media (min-width:760px){.subnav{justify-content:center;flex-wrap:wrap}}
+.subnav a{flex:none;font:700 12.5px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:8px 12px}
+.subnav a[aria-current="page"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.award{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:14px 16px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.aw-k{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.award h3{margin:0;font:700 20px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.award p,.prose p,.stories p,.prev p{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}
+.ratebox{display:grid;gap:10px;max-width:560px;margin:6px auto 0;width:100%}
+.rtable{min-width:0}.rtable th:first-child,.rtable td:first-child{text-align:left}
+.prose{display:grid;gap:22px;max-width:68ch;margin:0 auto}
+.prose article,.stories article{display:grid;gap:6px}
+.prose h3,.stories h3{margin:0;font:700 22px/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:22px 28px}
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.callout{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:2px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.callout .cn{font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.callout p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+.stable td:nth-child(2) b{font-weight:700}
+.stable small.tm{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.stable td small{color:var(--muted);font-size:11.5px}
+.prev{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:4px;background:var(--bg)}
+.prev h4{margin:0;font:700 15px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.prev p{font-size:14px;line-height:1.55}
+.recgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:18px}
+.recbox{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:2px;padding:12px 16px 6px;display:grid;align-content:start}
+.recbox .subhead{margin:0 0 6px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.rl{font:700 12px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rv{grid-row:span 2;align-self:center;text-align:right;font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.rv em{display:block;font:700 10px var(--body);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.rw{font-size:14px}
+.rec.new .rv{color:var(--accent)}
+
+.beta{font:700 9px var(--body);letter-spacing:.08em;background:var(--accent);color:var(--accent-ink);border-radius:2px;padding:1px 4px;margin-left:4px;vertical-align:2px}
+.ghost{font:700 13px var(--display);letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:2px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.scquick{gap:8px}
+.scweeks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.scweeks::-webkit-scrollbar{display:none}
+.wk{flex:1 0 auto;min-width:58px;font:700 13px var(--display);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:8px 6px;cursor:pointer;display:grid;gap:1px}
+.wk small{font:500 10.5px var(--body);color:var(--muted);letter-spacing:0;text-transform:none}
+.wk[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.wk[aria-pressed="true"] small{color:var(--card);opacity:.75}
+.scgames{display:grid;gap:8px}
+.scg{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.scg.mine{background:var(--pick);margin:0 -8px;padding:6px 8px;border-radius:2px}
+.scg .vs{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pk{display:grid;gap:2px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:2px;padding:10px 6px;cursor:pointer;min-width:0;font:inherit}
+.pk b{font:700 16px var(--display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.pk small{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pk[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pk[aria-pressed="true"] small{color:var(--card);opacity:.8}
+.pk[data-lost]{opacity:.45}
+.scme{gap:14px}
+.scme-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.scme-h h3{margin:0;font:700 24px/1.1 var(--display);text-transform:uppercase}
+.scme-h h3 small{display:block;font:400 13px var(--body);text-transform:none;color:var(--muted);margin-top:4px}
+.bdg{font:700 11px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.bdg.sm{font-size:9.5px;padding:2px 5px;margin-left:6px;vertical-align:1px}
+.bdg.good{color:var(--win)}.bdg.bad{color:var(--lose)}.bdg.warn{color:var(--muted)}
+.scnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.scnums b{display:block;font:700 30px/1 var(--display);font-variant-numeric:tabular-nums}
+.scnums span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.seedbars{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:96px}
+.sb{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.sb i{display:block;width:100%;background:var(--ink);border-radius:1px 1px 0 0;min-height:1px}
+.sb.cut::after{content:"";position:absolute;right:-2px;top:0;bottom:16px;width:2px;background:var(--accent)}
+.sb span{font-size:10.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.sb em{position:absolute;top:-2px;font:600 9.5px var(--body);font-style:normal;color:var(--muted)}
+.ptbl,.sctbl{min-width:0}
+.ptbl td:first-child,.ptbl th:first-child,.sctbl td:first-child,.sctbl th:first-child{text-align:left}
+.ptbl td small{color:var(--muted)}
+.sctbl th:nth-child(2),.sctbl td:nth-child(2){text-align:right}
+
+body{font-size:16px;line-height:1.6}
+.mast{background:var(--mast);color:var(--mast-ink);border-bottom:0}
+.mast .gut{padding-block:22px 16px;text-align:center;justify-items:center}
+.mast .gut::after{content:"";display:block;width:100%;max-width:760px;height:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);padding-top:3px;margin-top:10px}
+.kicker{color:var(--muted);letter-spacing:.2em}
+.kicker b{color:var(--accent)}
+h1{font:800 clamp(30px,6vw,48px)/1.05 var(--display);text-transform:none;letter-spacing:-.01em}
+.dek{color:var(--muted);margin-inline:auto}
+.byline{color:var(--muted)}
+.top{background:var(--card);box-shadow:0 1px 0 var(--line)}
+nav a{font:600 13px var(--display);letter-spacing:.04em}
+.view>h2{font:900 clamp(28px,5vw,42px)/1.05 var(--serif);text-transform:uppercase;letter-spacing:.005em}
+.view>h2::before,.view>h2::after{height:1px;background:var(--ink)}
+.view>h2+.hint,.view>.hint{font-size:15px}
+.game,.tablewrap,.panel,.slot,.chartbox,.award,.recbox{border-top:3px solid var(--ink);box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.award{border-top-color:var(--accent)}
+.aw-k{color:var(--accent)}
+.award h3,.prose h3,.stories h3,.gtitle .mu,.tname,.root .for,.slot h3,.scme-h h3,.pk b{font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:0}
+.award h3{font-size:19px}
+.prose h3,.stories h3{font-size:21px;border-bottom:1px solid var(--ink)}
+.stories h3{text-align:center;text-transform:uppercase;font-size:17px;letter-spacing:.02em;border-bottom:0;padding-bottom:0}
+.stories article{border-top:1px solid var(--ink);padding-top:12px}
+.award p,.prose p,.stories p{font-size:16px;line-height:1.65}
+.prev{background:var(--stake)}
+.prev h4{color:var(--ink);font-family:var(--display);font-weight:700;text-transform:none;letter-spacing:0;font-size:15.5px}
+.prev p{font-size:15px}
+.gtitle .mu{font-size:19px}
+.tname{font-size:17px}
+.callout{background:var(--side);border-top-color:var(--ink)}
+.callout .cn{font-family:var(--display);font-weight:800}
+.callout p{color:var(--ink)}
+.subhead{font-family:var(--serif);font-weight:900;font-size:24px}
+.seg,.seg button+button{border-color:var(--ink)}
+.labtag{font-family:var(--display)}
+.wk,.pk,.subnav a,.chip2{font-family:var(--display)}
+.subnav a{font-weight:600;letter-spacing:.02em;text-transform:none;font-size:13px}
+th{font-family:var(--display);font-weight:600;letter-spacing:.06em}
+.rv,.swing,.scnums b,.root .v b{font-family:var(--display);font-weight:700}
+.notes strong{font-family:var(--display)}
+@media (max-width:600px){
+  .mast .gut{padding-block:14px 10px;gap:3px}
+  .award p,.prose p,.stories p{font-size:15.5px}
+  .view>h2{display:block}
+  .view>h2::before{display:none}
+  .view>h2::after{display:block;content:"";width:48px;height:3px;background:var(--accent);margin:10px auto 0;max-width:none;min-width:0}
+  .kicker{font-size:10.5px;letter-spacing:.12em}
+  h1{font-size:30px}
+  .dek{display:none}
+  .byline{font-size:11px}
+  nav a{font-size:13px;padding:13px 11px 10px}
+  .main{padding-block:20px 40px;gap:22px}
+  .view{gap:14px}
+  .view>h2{font-size:26px;gap:10px}
+  .view>h2::before,.view>h2::after{min-width:14px}
+  .view>.hint{font-size:13.5px}
+  .lg{display:none}
+  .seg button{padding:11px 22px;font-size:14px}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .gtitle .mu{font-size:18px}
+  .team{padding:12px}
+  .hm{display:none}
+  table{min-width:0;font-size:14px}
+  th,td{padding:10px 8px}
+  td:nth-child(2){white-space:normal;min-width:110px}
+  .rbar.sm{display:block;min-width:0;height:6px;margin-top:6px}
+  .seedgrid td:first-child,.seedgrid th:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:118px;max-width:118px;white-space:normal;font-size:13px;box-shadow:1px 0 0 var(--line)}
+  .seedgrid td.s{width:30px;min-width:30px;font-size:11.5px}
+  .seedgrid{min-width:max-content}
+  .root{gap:2px 12px}
+  .root .for{font-size:16px}
+  .root .v b{font-size:20px}
+  .chip2{padding:9px 12px 9px 9px}
+  .pickpill span{display:none}
+  .bracket{grid-template-columns:1fr}
+  .callouts{grid-template-columns:1fr 1fr;gap:8px}
+  .sctbl th,.sctbl td,.ptbl th,.ptbl td{padding:9px 4px;font-size:12.5px}
+  .sctbl th,.ptbl th{font-size:9.5px;letter-spacing:.05em}
+  .sctbl td:first-child{min-width:0;white-space:normal}
+  .bdg.sm{display:block;width:max-content;margin:3px 0 0}
+  .scnums b{font-size:26px}
+  .pk b{font-size:15px}
+  .stable th,.stable td,#v-odds th,#v-odds td{padding:9px 4px;font-size:13px}
+  .stable th,#v-odds th{font-size:10px;letter-spacing:.06em}
+  #v-odds td:nth-child(2){min-width:0}
+  .stable td:nth-child(2){min-width:0}
+  .stable small.tm{font-size:10.5px}
+  .stable .d{margin-left:3px;font-size:10.5px}
+  .callout{padding:10px 10px}
+  .callout .cn{font-size:22px}
+  .callout p{font-size:12.5px}
+  .callout:last-child:nth-child(odd){grid-column:1/-1}
+  .ptable th:first-child,.ptable td:first-child{display:none}
+  .ptable th,.ptable td{padding:10px 6px}
+  .ptable td:nth-child(2){min-width:96px}
+}
+/* Schedule swap */
+.swnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.swnote{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);padding:12px 14px}
+.swnote em{display:block;font:700 11px var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.swnote b{display:block;font:700 17px var(--display);margin:2px 0}
+.swnote p{margin:0;font-size:14px;color:var(--muted)}
+.swlead{margin:4px 0 10px;font-size:15px}
+.swrows{display:grid;gap:5px}
+.swrow{display:grid;grid-template-columns:88px 1fr 40px;gap:10px;align-items:center;font-size:14.5px}
+.swrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swrow .rc{font:700 14px var(--display);text-align:right}
+.swrow.act .nm{font-weight:700;color:var(--accent)}
+.swrow .pips{display:grid;gap:2px}.swrow .pips i{height:14px;background:var(--track)}.swrow .pips i.w{background:var(--win)}
+.swrow.act .pips i.w{background:var(--ink)}.swrow.best .rc{color:var(--win)}.swrow.worst .rc{color:var(--lose)}
+.swgrid{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);padding:12px 8px}
+table.swheat{border-collapse:separate;border-spacing:2px;font:600 12.5px var(--display);margin:0 auto;min-width:0;width:auto}
+.swheat th{font:600 10.5px var(--display);color:var(--muted);text-align:center;padding:2px 0;border:0;background:none;text-transform:none;letter-spacing:0}
+.swheat tbody th{text-align:left;padding:0 6px 0 0;font-size:12px;color:var(--ink);white-space:nowrap;position:sticky;left:0;background:var(--card);cursor:pointer}
+.swheat tbody tr.sel th{color:var(--accent)}
+.swheat td{width:26px;min-width:26px;height:26px;text-align:center;border-radius:2px;padding:0;border:0}
+.swheat td.self{outline:2px solid var(--ink);outline-offset:-2px}
+.swheat tbody tr.sel td{box-shadow:inset 0 -3px 0 var(--accent)}
+.swheat .avg{padding-left:6px;width:auto;font-size:12px;color:var(--muted);background:none!important}
+.swlegend{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--muted)}
+.swlegend span{display:inline-block;width:18px;height:12px;border-radius:2px}
+.swtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.swbox{padding:12px 16px}.swbox .subhead{margin:0}.swbox .hint{margin:2px 0 10px;text-align:center}
+.swbars{display:grid;gap:6px}
+.swbar{display:grid;grid-template-columns:72px 1fr 44px;gap:8px;align-items:center;font-size:14px}
+.swbar .tr{position:relative;height:14px;background:var(--track)}.swbar .tr i{position:absolute;top:0;bottom:0}
+.swbar .tr.div::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.swbar b{font:700 13.5px var(--display);text-align:right}
+@media (max-width:600px){
+  .swgrid{padding:10px 2px}
+  table.swheat{border-spacing:1.5px}
+  .swheat td{width:21px;min-width:21px;height:23px;font-size:11px}
+  .swheat th{font-size:9px}.swheat tbody th{font-size:11px;padding-right:4px}
+  .swheat .avg{display:none}
+  .swrow{grid-template-columns:76px 1fr 36px;gap:8px}
+}
+@media (max-width:370px){.swheat td{width:19px;min-width:19px}.swheat tbody th{font-size:10.5px}}
+/* Ed Effect tables */
+table.eftable{min-width:0}
+.eftable th,.eftable td{text-align:center;white-space:normal}
+.eftable th{line-height:1.2;vertical-align:bottom}
+.eftable th:first-child,.eftable td:first-child{text-align:left}
+.eftable td:first-child small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.eftable td.neg{color:var(--lose);font-weight:700}.eftable td.pos{color:var(--win);font-weight:700}
+.eftable tr.old td{color:var(--muted)}
+.eftable tr.hl td{background:var(--pick)}
+.eftable td small{color:var(--muted)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i,.dotkey i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dots i.y,.dotkey i.y{background:var(--accent)}.dots i.n,.dotkey i.n{border:1.5px solid #b9b6ad}.dots i.na,.dotkey i.na{border:1.5px dashed #cfccc4}
+.dotkey{white-space:nowrap}.dotkey i{vertical-align:-1px;margin-left:6px}
+@media (max-width:600px){.eftable th,.eftable td{padding:8px 3px;font-size:13px}.eftable th{font-size:9.5px;letter-spacing:.02em}.dots{gap:3px}.dots i{width:10px;height:10px}}
+@media (max-width:380px){.eftable th,.eftable td{padding:7px 2px;font-size:12px}.eftable th{font-size:9px}.eftable td:first-child small{font-size:10px}}
+.eftable.cmp td{vertical-align:top}.eftable.cmp td small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.eftable.cmp td:first-child{font-weight:600;max-width:9em}
+/* Clinch watch */
+.cw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.cwc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--muted);padding:12px 14px}
+.cwc.in{border-left-color:var(--win)}.cwc.out{border-left-color:var(--lose)}
+.cwc em{display:block;font:700 11px var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cwc.in em{color:var(--win)}.cwc.out em{color:var(--lose)}
+.cwc b{display:block;font:700 17px var(--display);margin:2px 0 4px}
+.cwc p{margin:0;font-size:14.5px}
+/* Eliminated-team storyline */
+.spl-lead{margin:4px 0 12px;font-size:15.5px}
+.spl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.spl-c{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);padding:12px 14px}
+.spl-c em{display:block;font:700 11px var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spl-c b{display:block;font:800 24px/1.1 var(--display);margin:2px 0}
+.spl-c.bad b{color:var(--lose)}
+.spl-c p{margin:0;font-size:14px;color:var(--muted)}
+.spl-rows{display:grid;gap:8px}
+.spl-r{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;background:var(--card);border:1px solid var(--line);padding:10px 12px}
+.spl-r.now{border-left:4px solid var(--accent)}
+.spl-r .swk{grid-row:span 2;font:800 15px/1.2 var(--display);color:var(--accent)}
+.spl-r .who b{font:700 16px var(--display)}.spl-r .who small.pw{display:block;margin:2px 0 0}.spl-r .who small{color:var(--muted);font-size:13px;margin-left:6px}
+.spl-r .hit{font-size:14px}.spl-r .hit small{display:block;color:var(--muted);font-size:13px}
+.spl-dist{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:150px;padding:0 4px}
+.spl-dist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
+.spl-dist i{display:block;width:100%;background:var(--ink);min-height:2px;border-radius:2px 2px 0 0}
+.spl-dist div:first-child i,.spl-dist div:nth-child(2) i{background:var(--lose)}
+.spl-dist b{font:700 13px var(--display)}.spl-dist span{font-size:12.5px;color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+
+
+
+
+/* ===== Stretch-run panels ===== */
+/* stretch-run panels */
+.tablewrap table.seedgrid{min-width:0!important;table-layout:fixed;width:100%;max-width:640px;margin:0 auto;border-collapse:separate;border-spacing:3px}
+.seedgrid th{font:700 12px var(--display);letter-spacing:.06em;color:var(--muted);text-align:center}
+.seedgrid th:first-child,.seedgrid td:first-child{text-align:left}
+.seedgrid td{text-align:center;font:700 15px var(--display);font-variant-numeric:tabular-nums;padding:8px 2px;border-radius:3px}
+.seedgrid td:first-child{font:700 15px var(--display);padding-left:4px;white-space:nowrap}
+.seedgrid td:first-child small{display:block;font:600 11px var(--body);color:var(--muted)}
+.seedgrid td.z{color:var(--faint)}
+.tbgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:900px;margin:0 auto;width:100%}
+.tbw{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:3px;padding:12px 14px;display:grid;gap:3px}
+.tbw em{font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-style:normal}
+.tbw b{font:800 24px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tbw span{font-size:13px;color:var(--muted)}
+.tbw p{margin:4px 0 0;font-size:14px;line-height:1.45}
+.tbp{margin-top:6px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}.tbp strong{color:var(--ink)}
+.gotw{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:3px;padding:14px 16px;margin:6px auto 14px;max-width:760px;width:100%}
+.gotw em{font:700 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-style:normal}
+.gotw h3{margin:4px 0 4px;font:900 30px/1.05 var(--serif)}
+.gotw p{margin:0 0 8px;font-size:15px;line-height:1.45}
+.gotw ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.gotw li{font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:6px 10px}
+.seedgrid th:first-child{width:26%}
+.seedgrid td,.seedgrid th{padding-left:0;padding-right:0}
+
+.pay{background:var(--card);border:1px solid var(--line);border-top:5px solid #1f8a4c;border-radius:3px;padding:14px 16px;margin:6px auto 14px;max-width:900px;width:100%}
+.pay>em{font:700 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#1f8a4c;font-style:normal}
+.pay h3{margin:4px 0 4px;font:900 30px/1.05 var(--serif)}.pay>p{margin:0 0 10px;font-size:15px;line-height:1.45}
+.paygrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.payc{border:1px solid var(--line);border-radius:3px;padding:10px 12px}.payc>b{display:block;font:700 14px var(--display);letter-spacing:.04em;margin-bottom:6px}
+.payc ol{margin:0;padding:0;list-style:none;display:grid;gap:3px}.payc li{display:grid;grid-template-columns:1fr auto;align-items:baseline;font-size:15px}
+.payc li b{font:800 18px var(--display);font-variant-numeric:tabular-nums}.payc li em{grid-column:1/-1;font-size:12px;color:var(--muted);font-style:normal;margin-top:-3px}
+.payc small{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.seedres td.res{text-align:left!important;font:600 13px var(--body)!important;white-space:nowrap;color:var(--muted)}
+.seedres tr.sl td{border-bottom:2px solid var(--line)}
+.tablewrap table.seedres th:first-child{width:27%}
+table.scen{table-layout:fixed;width:100%;min-width:0}table.scen td,table.scen th{white-space:normal;word-wrap:break-word}table.scen td{text-align:left;vertical-align:top;font-size:14px;line-height:1.35}table.scen td small{display:block;color:var(--muted);font-size:12px}table.scen th{text-align:left}table.scen td:first-child{width:24%}.tablewrap table.seedres th:nth-child(2){width:13%}
+</style></head><body>
+<header class="mast">
+  <div class="gut">
+    <div class="kicker"><b>Hot Rod</b> · Fantasy Football Boys · 2026 Season</div>
+    <h1>Week 13 Breakdown</h1>
+    <p class="dek">Week 13 recap: Castano finally wins, Bryan does it to John again, and one week left to settle the last bye and the last playoff spot.</p>
+    <div class="byline">Dec 10, 2026 · Week 13 recap · Week 14 preview · <a href="/archive/" style="color:inherit">All issues</a></div>
+    <a href="/live/" style="display:block;margin:10px auto 0;max-width:760px;padding:10px 14px;background:#c8102e;color:#fff;font:700 14px Poppins,Arial,sans-serif;text-decoration:none;border-radius:3px;text-align:center">📈 Week 14 Odds Tracker: playoff and bye odds as the games play out →</a>
+  </div>
+</header>
+<div class="top">
+  <div class="gut">
+    <div class="navwrap"><nav aria-label="Sections">
+      <a href="#playoffs">Playoff Picture</a>
+      <a href="#rundown">Rundown</a>
+      <a href="#around">Around the League</a>
+      <a href="#stakes">What's at Stake</a>
+      <a href="#standings">Standings</a>
+      <a href="#storylines">Storylines</a>
+      <a href="#records">Records</a>
+      <a href="#scenario" data-lab="1">Playoff Lab</a>
+    </nav></div>
+    <div class="pickpill" id="pickpill" hidden><span id="pickcount"></span><button id="reset">Clear picks</button></div>
+  </div>
+</div>
+<main class="gut main">
+  <section class="view" id="v-playoffs">
+    <h2>The Playoff Picture</h2>
+    <p class="hint">One week left. What's settled, what isn't, and every path in Week 14.</p>
+    <div class="callouts"><div class="callout"><div class="cn">3</div><p>Clinched: Ed (with a bye), Josh and Derrick.</p></div><div class="callout"><div class="cn">2</div><p>Effectively in: John and Hannah. A win clinches either one.</p></div><div class="callout"><div class="cn">1</div><p>Spot left, for Wayne, Brett or Bryan.</p></div><div class="callout"><div class="cn">1</div><p>Bye left, for Josh or Derrick.</p></div></div>
+
+    <h3 class="subhead">Locked Up</h3>
+    <div class="cw">
+      <div class="cwc in"><em>Bye clinched</em><b>Ed · 11-2</b><p>No. 1 with a win over Derrick. Even with a loss, he's No. 1 unless Josh wins and passes him on points, and Josh trails by 80.48 (about 98% Ed stays No. 1).</p></div>
+      <div class="cwc in"><em>Clinched</em><b>Josh · 10-3</b><p>Beat Hannah and the second bye is his. Lose, and he keeps it only if Ed beats Derrick.</p></div>
+      <div class="cwc in"><em>Clinched</em><b>Derrick · 9-4</b><p>No. 3 unless he beats Ed <strong>and</strong> Hannah beats Josh. Then he takes the bye on points (148.42 ahead of Josh).</p></div>
+    </div>
+
+    <h3 class="subhead">Still in Flux</h3>
+    <div class="cw">
+      <div class="cwc warn"><em>The last bye</em><b>Josh 80% · Derrick 20%</b><p>Decided by Hannah at Josh and Derrick at Ed. Derrick needs both games to go his way.</p></div>
+      <div class="cwc warn"><em>Seeds 4 to 6</em><b>John, Hannah and Wayne</b><p>John is No. 4 with a win. Hannah lands No. 4 to 6. Wayne is No. 5 or 6 if he gets in. The likeliest 4 vs. 5 game is John vs. Hannah (61%).</p></div>
+      <div class="cwc warn"><em>The last spot</em><b>Wayne 56% · Bryan 35% · Brett 9%</b><p>Brett at Wayne decides it, then Bryan at Lewis if Brett wins. See the decision tree below.</p></div>
+    </div>
+
+    <h3 class="subhead">Every Team's Week 14 Scenarios</h3>
+    <div class="tablewrap"><table class="rtable scen"><thead><tr><th>Team</th><th>With a win</th><th>With a loss</th></tr></thead><tbody>
+      <tr><td><b>Ed</b><small>11-2 · vs Derrick</small></td><td><b>No. 1</b></td><td><b>No. 1</b>, unless Josh wins and outscores him by 80+ (then No. 2)</td></tr>
+      <tr><td><b>Josh</b><small>10-3 · vs Hannah</small></td><td><b>No. 2</b> (bye)</td><td><b>No. 2</b> if Ed beats Derrick; <b>No. 3</b> if Derrick wins</td></tr>
+      <tr><td><b>Derrick</b><small>9-4 · at Ed</small></td><td><b>No. 2</b> if Hannah beats Josh; otherwise <b>No. 3</b></td><td><b>No. 3</b></td></tr>
+      <tr><td><b>John</b><small>8-5 · vs Kyle</small></td><td><b>No. 4</b></td><td><b>No. 4</b> if Hannah loses; <b>No. 5</b> if she wins</td></tr>
+      <tr><td><b>Hannah</b><small>8-5 · at Josh</small></td><td><b>No. 4</b> if John loses; <b>No. 5</b> if he wins</td><td><b>No. 5</b> if Wayne loses; <b>No. 6</b> if Wayne wins (he leads her by 6.60)</td></tr>
+      <tr><td><b>Wayne</b><small>7-6 · vs Brett</small></td><td><b>In:</b> No. 5 if Hannah loses, No. 6 if she wins</td><td><b>Out</b></td></tr>
+      <tr><td><b>Brett</b><small>6-7 · at Wayne</small></td><td><b>In at No. 6</b> if Lewis beats Bryan; otherwise out</td><td><b>Out</b></td></tr>
+      <tr><td><b>Bryan</b><small>7-6 · at Lewis</small></td><td><b>In at No. 6</b> if Brett beats Wayne; otherwise out</td><td><b>Out</b></td></tr>
+    </tbody></table></div>
+    <p class="hint" style="text-align:center">Ties go to total points. Seeds assume the points gaps hold; the Tiebreaker Watch on the Standings tab has the close ones.</p>
+
+    <div class="gotw"><em>The last spot</em><h3>Brett at Wayne, then Bryan at Lewis</h3>
+      <ul><li><b>Wayne wins:</b> Wayne is in. Brett and Bryan are out.</li><li><b>Brett wins and Bryan wins:</b> Bryan is in at 8-6. Wayne and Brett are out.</li><li><b>Brett wins and Lewis wins:</b> Brett is in at 7-7, ahead of Wayne on points. Wayne and Bryan are out.</li></ul>
+      <p class="hint" style="margin:6px 0 0">ESPN projects Wayne 108.64, Brett 103.65; Bryan 102.41, Lewis 75.47.</p></div>
+
+    <h3 class="subhead">Likely First Round</h3>
+    <div class="cw">
+      <div class="cwc"><em>3 vs. 6</em><b>Derrick (No. 3, 80%) vs. the last team in</b><p>Hannah 38%, Bryan 35%, Wayne 17% or Brett 9%. Josh is the No. 3 instead 20% of the time.</p></div>
+      <div class="cwc"><em>4 vs. 5</em><b>John vs. Hannah (61%)</b><p>John hosts 49% of the time. Otherwise it's most likely John vs. Wayne (38%).</p></div>
+      <div class="cwc"><em>Byes</em><b>Ed and Josh, most likely</b><p>No reseeding: No. 1 plays the 4/5 winner and No. 2 plays the 3/6 winner.</p></div>
+    </div>
+    <p class="hint" style="text-align:center"><a href="#scenario">Pick the Week 14 winners yourself in the Scenario builder →</a></p>
+  </section>
+  <section class="view" id="v-rundown" hidden>
+    <h2>The Rundown: Week 13</h2>
+    <p class="hint">The week's best, worst, luckiest and most avoidable results.</p>
+    <div class="awards"><article class="award"><div class="aw-k">🏆 High Scorer of the Week</div><h3>Brett — 131.56 points | 11–0 All-Play</h3><p><b>Brett</b> had the week's top score in the lowest-scoring week of the season, and it's worth $50. Rome Odunze had 27.90 (129 yards, two touchdowns), Jordan Love 23.76, Tetairoa McMillan 19.90 and Christian Watson 18.80. He beat <b>Hannah</b> by 14.44, and he's still alive at 9%.</p></article><article class="award"><div class="aw-k">🍀 Lucky Break</div><h3>Bryan — 80.12 points | 2–9 All-Play</h3><p>Only two teams scored less than <b>Bryan</b>, and one of them was his opponent. <b>John</b>'s Jayden Daniels scored 0.40, and <b>Bryan</b> won 80.12–71.80, the lowest winning score of 2026. Bo Nix (22.42) and Jonah Coleman (15.80) carried him, with Cam Ward's 26.10 on his bench. His playoff odds went from 5% to 35%.</p></article><article class="award"><div class="aw-k">🎲 Not So Lucky</div><h3>Hannah — 117.12 points | 10–1 All-Play</h3><p><b>Hannah</b> had the week's second-best score and drew the only team that beat it. Justin Jefferson scored 34.90 (13 catches, 219 yards, a touchdown), the best game by any player this week. The loss ended her bye hopes.</p></article><article class="award"><div class="aw-k">🪑 Bench Blunders</div><h3>Ed and Wayne — two lineup calls that flipped results</h3><p><b>Ed</b> left Pat Bryant (28.00, two touchdowns) on his bench and started Chris Rodriguez Jr. (2.70). Swap them and he beats <b>Castano</b>, 132.36–115.30. <b>Wayne</b> lost by 1.90 with Caleb Douglas (9.00) on his bench behind Josh Cameron (2.50). That swap wins it, 92.62–88.02. <b>Castano</b> left the most on his bench (31.58), with Kirk Cousins (21.68) and the Seahawks D/ST (13.00) sitting, and won anyway.</p></article><article class="award"><div class="aw-k">🎯 Sharp Shooter</div><h3>Kyle — 100% Lineup Accuracy</h3><p><b>Kyle</b> started his best possible lineup and still lost to <b>Lewis</b>, 80.70–69.74. <b>Bryan</b> was next at 95.6%, then <b>Lewis</b> at 94.6%.</p></article></div>
+    <div class="ratebox"><h3 class="subhead">League historical playoff rates after Week 13</h3>
+      <div class="tablewrap"><table class="rtable"><thead><tr><th>Record</th><th>Made playoffs</th><th>Rate</th><th>Got a bye</th></tr></thead><tbody><tr><td>11-2</td><td colspan="3">No team had been 11-2 before Ed</td></tr><tr><td>10-3</td><td>5 of 5</td><td>100%</td><td>5 of 5</td></tr><tr><td>9-4</td><td>5 of 5</td><td>100%</td><td>3 of 5</td></tr><tr><td>8-5</td><td>6 of 7</td><td>86%</td><td>2 of 7</td></tr><tr><td>7-6</td><td>13 of 15</td><td>87%</td><td>0 of 15</td></tr><tr><td>6-7</td><td>1 of 10</td><td>10%</td><td>0 of 10</td></tr><tr><td>5-8</td><td>0 of 11</td><td>0%</td><td>0 of 11</td></tr><tr><td>4-9</td><td>0 of 1</td><td>0%</td><td>0 of 1</td></tr><tr><td>3-10</td><td>0 of 3</td><td>0%</td><td>0 of 3</td></tr><tr><td>2-11</td><td>0 of 3</td><td>0%</td><td>0 of 3</td></tr><tr><td>1-12</td><td colspan="3">No team had been 1-12 before Castano</td></tr></tbody></table></div>
+      <p class="hint" style="text-align:center">2021–2025 regular seasons (2021 on CBS, 2022–2025 on ESPN). Seeds by record, then points-for.</p></div>
+  </section>
+<section class="view" id="v-around" hidden>
+    <h2>Around the League</h2>
+    <div class="prose"><article><h3>One Win From a Bye</h3><p><b>Ed</b> has a bye locked up, and beating <b>Derrick</b> clinches the No. 1 seed. The other bye is <b>Josh</b>'s if he beats <b>Hannah</b>. If he loses, it goes to <b>Derrick</b> if <b>Derrick</b> beats <b>Ed</b>, since <b>Derrick</b> leads <b>Josh</b> by 148.42 points. Otherwise it stays with <b>Josh</b>. He's 80% to get it, and all five teams that were 10-3 after Week 13 got a bye.</p></article><article><h3>Win and In</h3><p><b>Wayne</b> (7-6, 56%) plays <b>Brett</b> with the last playoff spot on the line. A <b>Wayne</b> win puts him in and eliminates <b>Brett</b> and <b>Bryan</b>. A <b>Brett</b> win eliminates <b>Wayne</b> and hands the spot to the winner of <b>Bryan</b> at <b>Lewis</b>: <b>Bryan</b> if he wins (35%), <b>Brett</b> if he doesn't (9%). <b>Bryan</b> would be the lowest-scoring playoff team in league history.</p></article><article><h3>Sorting Out 4 Through 6</h3><p><b>John</b> and <b>Hannah</b> are both 8-5 and effectively in. A <b>John</b> win over <b>Kyle</b> locks up No. 4. <b>Hannah</b> is No. 4 or 5 if she beats <b>Josh</b>, and No. 5 or 6 if she loses, depending on <b>Wayne</b>. The likeliest first-round game is <b>John</b> vs. <b>Hannah</b> in the 4 vs. 5 game (61%).</p></article><article><h3>Playing Out the String</h3><p><b>Dawson</b>, <b>Lewis</b>, <b>Kyle</b> and <b>Castano</b> are eliminated, but two of them still decide things. <b>Lewis</b> plays <b>Bryan</b>, and a <b>Lewis</b> win helps <b>Brett</b>. <b>Kyle</b> plays <b>John</b>. <b>Castano</b> goes for two in a row against <b>Dawson</b>.</p></article></div>
+  </section>
+<section class="view" id="v-stakes" hidden>
+    <h2>Week 14: What's at Stake</h2>
+    <div class="gotw"><em>Game of the Week</em><h3>Brett at Wayne</h3>
+      <p>It decides the last playoff spot. A Wayne win puts him in and ends the race. A Brett win eliminates Wayne and leaves the spot to Bryan if he beats Lewis, or to Brett if he doesn't. Brett is 44% to win.</p>
+      <ul><li><b>Wayne</b> 100-point swing in playoff odds</li><li><b>Bryan</b> 80-point swing in playoff odds</li><li><b>Brett</b> 20-point swing in playoff odds</li></ul><p class="hint" style="margin:6px 0 0">Swing = the difference in each team's odds between a Brett win and a Wayne win. Hannah at Josh and Derrick at Ed decide the last bye: Hannah at Josh swings both teams' bye odds by 77 points, Derrick at Ed by 26.</p></div>
+    <div class="pay"><em>Pay Week</em><h3>$150 Still on the Table</h3>
+      <p>Brett won the $50 for Week 13's high score (131.56). The top score in Week 14 wins $50, and the most regular-season points wins $100.</p>
+      <div class="paygrid">
+        <div class="payc"><b>Week 13 high score · $50</b><ol><li><span>Brett</span><b>Won</b><em>131.56</em></li><li><span>Hannah</span><b>2nd</b><em>117.12</em></li><li><span>Castano</span><b>3rd</b><em>115.30</em></li></ol><small>Final.</small></div>
+        <div class="payc"><b>Week 14 high score · $50</b><ol><li><span>Derrick</span><b>28%</b></li><li><span>Josh</span><b>16%</b></li><li><span>Castano</span><b>14%</b></li><li><span>Wayne</span><b>9%</b></li><li><span>Bryan</span><b>6%</b></li></ol><small>Based on ESPN's Week 14 projections.</small></div>
+        <div class="payc"><b>Points title · $100</b><ol><li><span>Derrick</span><b>&gt;99%</b></li><li><span>Ed</span><b>&lt;1%</b></li></ol><small>Derrick leads Ed by 67.94 with one week left, and they play each other.</small></div>
+      </div>
+      <p class="hint" style="margin:8px 0 0">Weekly high scores so far: Derrick 3, Ed 3, Lewis 2, Brett 2, and one each for Hannah, Josh and Wayne.</p></div>
+    <p class="hint">Every Week 14 game, ranked by how much it moves the race you choose. Tap a team to pick it to win and watch the odds update across the Playoff Lab.</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Which race">
+        <button class="m-po" aria-pressed="true">Playoffs<span class="lg"> (top 6)</span></button>
+        <button class="m-bye" aria-pressed="false"><span class="lg">First-round </span>Bye<span class="lg"> (top 2)</span></button>
+      </div>
+    </div>
+    <p class="hint" id="hint" style="text-align:center"></p>
+    <div class="grid" id="games"></div>
+    <h3 class="subhead">Clinch &amp; Elimination Watch</h3>
+    <p class="hint" style="text-align:center;max-width:62ch;margin:0 auto">Exact math, not the simulation: every possible Week 14 result was checked. Points tiebreakers aren't assumed unless noted.</p>
+    <div class="cw">
+      <div class="cwc in"><em>Clinched</em><b>Ed: a playoff spot and a bye</b><p>He clinches the <strong>No. 1 seed</strong> with a win over Derrick. With a loss, Josh can only catch him by beating Hannah and passing him on points, and Josh trails by 80.48.</p></div>
+      <div class="cwc in"><em>Clinched</em><b>Josh: a playoff spot</b><p>A win over Hannah clinches a <strong>bye</strong>. With a loss, he's No. 2 if Ed beats Derrick and No. 3 if Derrick wins.</p></div>
+      <div class="cwc in"><em>Clinched</em><b>Derrick: a playoff spot</b><p>He gets the bye only by beating Ed <strong>and</strong> having Hannah beat Josh. Otherwise he's No. 3.</p></div>
+      <div class="cwc in"><em>Win and clinch</em><b>John and Hannah</b><p>A win clinches either one. With a loss, each could only miss in a four-way tie at 8-6 that also needs Bryan to make up about 240 points, so both are effectively in.</p></div>
+      <div class="cwc warn"><em>Win and in</em><b>Wayne</b><p>A win over Brett clinches a playoff spot. A loss eliminates him, because Brett would finish ahead of him at 7-7 on points.</p></div>
+      <div class="cwc warn"><em>Needs help</em><b>Brett and Bryan</b><p><strong>Brett</strong> needs to beat Wayne and have Lewis beat Bryan. <strong>Bryan</strong> needs to beat Lewis and have Brett beat Wayne. A loss eliminates either one.</p></div>
+      <div class="cwc out"><em>Eliminated</em><b>Dawson, Lewis, Kyle, Castano</b><p>Even with a Week 14 win, at least six teams finish ahead of each of them.</p></div>
+      <div class="cwc warn"><em>Bye race</em><b>Ed, Josh and Derrick only</b><p>John and Hannah can't get a bye. Ed can finish no worse than No. 2, so the second bye goes to Josh or Derrick.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-standings" hidden>
+    <h2>Standings After Week 13</h2>
+    <p class="hint">Through Week 13. Arrows compare with Week 12. Odds are the board's model, before any Week 14 picks.</p>
+    <div class="callouts"><div class="callout"><div class="cn">1</div><p>Castano's wins. The first one ended a 13-game losing streak, the longest in league history, and Ed's record eight-game winning streak.</p></div><div class="callout"><div class="cn">11-2</div><p>Ed's record. No one else in league history has had more than 10 wins through Week 13.</p></div><div class="callout"><div class="cn">1,616.10</div><p>Derrick's points, the most through 13 weeks in league history. He needs 82.99 against Ed to break Wayne's season record of 1,699.08 (97%).</p></div><div class="callout"><div class="cn">1,150.70</div><p>League-wide points this week, the lowest of 2026 and fifth-lowest of 83 weeks in the archive. Seven teams scored under 90.</p></div><div class="callout"><div class="cn">9-1</div><p>Bryan's all-time record against John, after Week 13's 80.12–71.80 win.</p></div></div>
+    <div class="tablewrap"><table class="stable"><thead><tr><th>#</th><th>Manager</th><th>Rec.</th><th class="hm">Points for</th><th class="hm">Wk 13</th><th>Playoffs</th><th>Bye</th><th class="hm">All-play</th></tr></thead><tbody id="strows"></tbody></table></div>
+    <p class="hint" style="text-align:center">Red line marks the playoff cut. Seeds by record, then points-for.</p>
+    <h3 class="subhead">Where Everyone Finishes</h3>
+    <p class="hint" style="text-align:center;max-width:62ch;margin:0 auto">Chance of finishing at each seed, in percent. Seeds 1 and 2 get the byes. Dawson, Lewis, Kyle and Castano are eliminated.</p>
+    <div class="tablewrap"><table class="seedgrid"><thead><tr><th>Manager</th><th>#1</th><th>#2</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th><th>Out</th></tr></thead><tbody><tr><td>Ed<small>11-2</small></td><td style="background:rgba(200,16,46,0.85);color:#fff">98</td><td style="background:rgba(200,16,46,0.03);color:var(--ink)">2</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr><td>Josh<small>10-3</small></td><td style="background:rgba(200,16,46,0.03);color:var(--ink)">2</td><td style="background:rgba(200,16,46,0.85);color:#fff">78</td><td style="background:rgba(200,16,46,0.29);color:var(--ink)">20</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr><td>Derrick<small>9-4</small></td><td class="z">–</td><td style="background:rgba(200,16,46,0.29);color:var(--ink)">20</td><td style="background:rgba(200,16,46,0.85);color:#fff">80</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr><td>John<small>8-5</small></td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.85);color:#fff">85</td><td style="background:rgba(200,16,46,0.20);color:var(--ink)">14</td><td style="background:rgba(200,16,46,0.02);color:var(--ink)">1</td><td class="z">–</td></tr><tr><td>Hannah<small>8-5</small></td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.18);color:var(--ink)">13</td><td style="background:rgba(200,16,46,0.70);color:#fff">50</td><td style="background:rgba(200,16,46,0.54);color:#fff">38</td><td class="z">–</td></tr><tr><td>Wayne<small>7-6</small></td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.04);color:var(--ink)">3</td><td style="background:rgba(200,16,46,0.52);color:#fff">36</td><td style="background:rgba(200,16,46,0.25);color:var(--ink)">17</td><td style="background:rgba(120,120,120,0.35);color:var(--ink)">44</td></tr><tr><td>Brett<small>6-7</small></td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.12);color:var(--ink)">9</td><td style="background:rgba(120,120,120,0.50);color:#fff">91</td></tr><tr><td>Bryan<small>7-6</small></td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.50);color:var(--ink)">35</td><td style="background:rgba(120,120,120,0.50);color:#fff">65</td></tr></tbody></table></div>
+    <h3 class="subhead">Seeds If They Win, Seeds If They Lose</h3>
+    <p class="hint" style="text-align:center;max-width:62ch;margin:0 auto">Each contender's seed odds after a Week 14 win or loss, in percent. Seeds 1 and 2 get the byes.</p>
+    <div class="tablewrap"><table class="seedgrid seedres"><thead><tr><th>Manager</th><th></th><th>#1</th><th>#2</th><th>#3</th><th>#4</th><th>#5</th><th>#6</th><th>Out</th></tr></thead><tbody><tr class="sw"><td rowspan="2">Ed<small>11-2 · vs Derrick</small></td><td class="res">Win</td><td style="background:rgba(200,16,46,0.85);color:#fff">>99</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td style="background:rgba(200,16,46,0.85);color:#fff">98</td><td style="background:rgba(200,16,46,0.03);color:var(--ink)">2</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sw"><td rowspan="2">Josh<small>10-3 · vs Hannah</small></td><td class="res">Win</td><td style="background:rgba(200,16,46,0.03);color:var(--ink)">2</td><td style="background:rgba(200,16,46,0.85);color:#fff">98</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td style="background:rgba(200,16,46,0.33);color:var(--ink)">23</td><td style="background:rgba(200,16,46,0.85);color:#fff">77</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sw"><td rowspan="2">Derrick<small>9-4 · vs Ed</small></td><td class="res">Win</td><td class="z">–</td><td style="background:rgba(200,16,46,0.38);color:var(--ink)">26</td><td style="background:rgba(200,16,46,0.85);color:#fff">74</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.85);color:#fff">>99</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td></tr><tr class="sw"><td rowspan="2">John<small>8-5 · vs Kyle</small></td><td class="res">Win</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.85);color:#fff">>99</td><td style="background:rgba(200,16,46,0.00);color:var(--ink)"><1</td><td class="z">–</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.85);color:#fff">67</td><td style="background:rgba(200,16,46,0.43);color:var(--ink)">30</td><td style="background:rgba(200,16,46,0.03);color:var(--ink)">2</td><td class="z">–</td></tr><tr class="sw"><td rowspan="2">Hannah<small>8-5 · vs Josh</small></td><td class="res">Win</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.67);color:#fff">47</td><td style="background:rgba(200,16,46,0.75);color:#fff">53</td><td class="z">–</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.00);color:var(--ink)"><1</td><td style="background:rgba(200,16,46,0.68);color:#fff">48</td><td style="background:rgba(200,16,46,0.73);color:#fff">52</td><td class="z">–</td></tr><tr class="sw"><td rowspan="2">Wayne<small>7-6 · vs Brett</small></td><td class="res">Win</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.07);color:var(--ink)">5</td><td style="background:rgba(200,16,46,0.85);color:#fff">64</td><td style="background:rgba(200,16,46,0.44);color:var(--ink)">31</td><td class="z">–</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(120,120,120,0.50);color:#fff">>99</td></tr><tr class="sw"><td rowspan="2">Brett<small>6-7 · vs Wayne</small></td><td class="res">Win</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.28);color:var(--ink)">20</td><td style="background:rgba(120,120,120,0.50);color:#fff">80</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(120,120,120,0.50);color:#fff">>99</td></tr><tr class="sw"><td rowspan="2">Bryan<small>7-6 · vs Lewis</small></td><td class="res">Win</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(200,16,46,0.62);color:#fff">44</td><td style="background:rgba(120,120,120,0.46);color:var(--ink)">56</td></tr><tr class="sl"><td class="res">Loss</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td class="z">–</td><td style="background:rgba(120,120,120,0.50);color:#fff">>99</td></tr></tbody></table></div>
+    <h3 class="subhead">Tiebreaker Watch</h3>
+    <p class="hint" style="text-align:center;max-width:62ch;margin:0 auto">Ties on record go to total points. With one week left, here's how big each points cushion is.</p>
+    <div class="tbgrid"><div class="tbw"><em>The last bye</em><b>Derrick +148.42</b><span>over Josh · 9-4 vs. 10-3</span><p>If Hannah beats Josh and Derrick beats Ed, both finish 10-4 and Derrick takes the bye. One week can't close a gap that big.</p><div class="tbp">Chance Josh wins that tie: <strong>under 1%</strong></div></div><div class="tbw"><em>The No. 5 seed</em><b>Wayne +6.60</b><span>over Hannah · 7-6 vs. 8-5</span><p>If Hannah loses and Wayne wins, both finish 8-6. Wayne's lead is one good flex play, but the winner of his game usually adds to it.</p><div class="tbp">If they tie at 8-6, chance Hannah is ahead on points: <strong>8%</strong></div></div><div class="tbw"><em>Why a loss ends Wayne</em><b>Brett +60.28</b><span>over Wayne · 6-7 vs. 7-6</span><p>They can only tie at 7-7 if Brett beats Wayne, which adds to Brett's lead. Bryan can't win a tie with anyone: he's 245.30 behind Wayne.</p><div class="tbp">If John loses and Wayne wins, chance Wayne passes John for No. 4: <strong>about 10%</strong></div></div></div>
+  </section>
+<section class="view" id="v-storylines" hidden>
+    <h2>Week 13 Storylines</h2>
+    <div class="stories"><article><h3>Castano Finally</h3><p><b>Castano</b> beat <b>Ed</b> 115.30–107.06 for his first win of the season. It ended his 13-game losing streak, the longest in league history, and <b>Ed</b>'s record eight-game winning streak. Zach Charbonnet scored 26.00 (111 rushing yards, two touchdowns), Saquon Barkley 23.80 (two touchdowns) and AJ Barner 16.10 on two short rushing touchdowns. He did it with Kirk Cousins (21.68) and the Seahawks D/ST (13.00) on his bench. <b>Ed</b> had Pat Bryant's 28.00 on his. The Ed Effect didn't show up: it was <b>Castano</b>'s third-best score of the year.</p></article><article><h3>Josh Holds On</h3><p><b>Josh</b> beat <b>Wayne</b> 88.02–86.12, the closest game of the week. Khalil Shakir had 17.50 and Travis Etienne Jr. 13.40. <b>Wayne</b>'s Dak Prescott threw two interceptions for 7.82, and Caleb Douglas (9.00) sat on his bench. <b>Josh</b>'s bye odds rose from 56% to 80%, and <b>Wayne</b>'s playoff odds fell from 84% to 56%. Now it's win and in for <b>Wayne</b>.</p></article><article><h3>Nine of Ten</h3><p><b>Bryan</b> beat <b>John</b> again, 80.12–71.80, and leads the series 9-1. Jayden Daniels scored 0.40. <b>John</b>'s bye odds went from 13% to zero, and <b>Bryan</b> is alive at 7-6 with 35% odds. <b>John</b> clinches with a win over <b>Kyle</b>.</p></article><article><h3>Brett Gets Paid</h3><p><b>Brett</b>'s 131.56 was the week's high score, worth $50, and beat <b>Hannah</b> despite Justin Jefferson's 34.90 on the other side. <b>Brett</b> is 6-7 and still alive: beat <b>Wayne</b>, then hope <b>Lewis</b> beats <b>Bryan</b>.</p></article><article><h3>Derrick's Record Watch</h3><p><b>Derrick</b> beat <b>Dawson</b> 114.98–88.18 to clinch a playoff spot. Ja'Marr Chase had 23.70 (12 catches, 172 yards), Matthew Golden 23.10 and Drake London 18.80, with Brock Purdy's 29.32 on the bench. At 1,616.10 he has the most points through 13 weeks in league history, passing Bryan's 1,582.06 from 2025. He needs 82.99 against <b>Ed</b> to break Wayne's season record of 1,699.08. His 67.94-point lead over <b>Ed</b> is the biggest after Week 13 in league history.</p></article><article><h3>Movers</h3><p><b>Wayne</b> −28 to 56% in playoff odds. <b>Bryan</b> +30 to 35%. <b>Brett</b> won but slipped to 9%, because <b>Bryan</b> won too. <b>Josh</b>'s bye odds rose 24 points to 80%. <b>John</b> (13%) and <b>Hannah</b> (5%) fell out of the bye race. <b>Derrick</b> clinched a playoff spot.</p></article></div>
+
+  </section>
+<section class="view" id="v-records" hidden>
+    <h2>Records</h2>
+    <div class="recgrid"><div class="recbox"><h3 class="subhead">2026 Records</h3><div class="rec"><span class="rl">High score</span><span class="rv">157.48</span><span class="rw">Brett, Week 9</span></div><div class="rec"><span class="rl">Highest combined</span><span class="rv">301.14</span><span class="rw">Brett over John, Week 9</span></div><div class="rec new"><span class="rl">Lowest winning score</span><span class="rv">80.12 <em>New</em></span><span class="rw">Bryan, Week 13</span></div><div class="rec"><span class="rl">Highest losing score</span><span class="rv">143.66</span><span class="rw">John, Week 9</span></div><div class="rec"><span class="rl">Closest match</span><span class="rv">0.04</span><span class="rw">Ed over Bryan, Week 2</span></div><div class="rec"><span class="rl">Lowest score</span><span class="rv">39.96</span><span class="rw">Bryan, Week 8</span></div><div class="rec new"><span class="rl">Lowest-scoring week</span><span class="rv">1,150.70 <em>New</em></span><span class="rw">Week 13</span></div></div><div class="recbox"><h3 class="subhead">All-Time Records</h3><div class="rec"><span class="rl">High score</span><span class="rv">211.78</span><span class="rw">Lewis, Week 14, 2024</span></div><div class="rec"><span class="rl">Highest combined</span><span class="rv">327.20</span><span class="rw">Lewis over John, Week 14, 2024</span></div><div class="rec"><span class="rl">Lowest winning score</span><span class="rv">57.88</span><span class="rw">Juan, Week 1, 2023</span></div><div class="rec"><span class="rl">Highest losing score</span><span class="rv">150.60</span><span class="rw">Wayne, Week 5, 2021</span></div><div class="rec"><span class="rl">Closest match</span><span class="rv">0.04</span><span class="rw">Ed over Bryan, Week 2, 2026</span></div><div class="rec"><span class="rl">Lowest score</span><span class="rv">39.96</span><span class="rw">Bryan, Week 8, 2026</span></div><div class="rec new"><span class="rl">Most points through 13 weeks</span><span class="rv">1,616.10 <em>New</em></span><span class="rw">Derrick, 2026</span></div><div class="rec"><span class="rl">Most points, regular season</span><span class="rv">1,699.08</span><span class="rw">Wayne, 2025</span></div><div class="rec"><span class="rl">Longest losing streak</span><span class="rv">13</span><span class="rw">Castano, 2025–26 (ended Week 13)</span></div><div class="rec"><span class="rl">Longest losing streak, one season</span><span class="rv">12</span><span class="rw">Castano, 2026</span></div><div class="rec"><span class="rl">Longest winning streak</span><span class="rv">8</span><span class="rw">Ed, 2026 (ended Week 13)</span></div><div class="rec new"><span class="rl">Best start through 13 weeks</span><span class="rv">11-2 <em>New</em></span><span class="rw">Ed, 2026</span></div></div></div>
+    <p class="hint" style="text-align:center;max-width:64ch;margin:0 auto">Records exclude ineligible zero-point lineups, a CBS rule from the 2021 season. Castano's win in Week 13 ended both streak records the same afternoon.</p>
+  </section>
+<section class="view" id="v-scenario" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Scenario Builder</h2>
+    <p class="hint">Pick winners for any Week 14 game. Games you leave open are simulated. Picks match the ones on What's at Stake.</p>
+    <div class="panel">
+      <div class="row2"><label for="scteam">Path for</label><select id="scteam"></select></div>
+      <div class="row2 scquick">
+        <button id="scbest" class="apply">Best case</button>
+        <button id="scworst" class="ghost">Worst case</button>
+        <button id="scclearwk" class="ghost">Clear week</button>
+        <button id="scclear" class="ghost">Clear all</button>
+      </div>
+      <p class="hint" id="sccount" style="text-align:center"></p>
+      <div class="scweeks" id="scweeks" role="group" aria-label="Week"></div>
+      <div class="scgames" id="scgames"></div>
+    </div>
+    <div class="panel scme" id="scme" aria-live="polite"></div>
+    <p class="hint" id="scstatus" style="text-align:center"></p>
+    <h3 class="subhead">My path</h3>
+    <p class="hint" style="text-align:center">Odds by how many remaining games the selected team wins, with your other picks applied.</p>
+    <div class="tablewrap"><table class="ptbl"><thead><tr><th>Wins left</th><th>Chance</th><th>Playoffs</th><th>Bye</th></tr></thead><tbody id="scpath"></tbody></table></div>
+    <h3 class="subhead">League after your picks</h3>
+    <div class="tablewrap"><table class="sctbl"><thead><tr><th>Manager</th><th class="hm">Now</th><th>Proj. W</th><th>Playoffs</th><th>Bye</th></tr></thead><tbody id="scrows"></tbody></table></div>
+    <p class="hint" style="text-align:center">Clinched and Out come from exact record math, not the simulation. Points decide means the team's spot comes down to a points-for tiebreaker.</p>
+    <h3 class="subhead">Scenario bracket</h3>
+    <div class="bracket" id="scbracket"></div>
+  </section>
+<section class="view" id="v-rooting" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Who should I root for?</h2>
+    <p class="hint">Pick your team to see which result helps you in every game this week.</p>
+    <div class="panel">
+      <div class="row2">
+        <label for="me" class="hint">My team</label>
+        <select id="me"></select>
+        <button id="apply" class="apply">Pick these results</button>
+      </div>
+      <div class="roots" id="roots"></div>
+      <div class="ptsroot" id="ptsroot"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-odds" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Odds after your picks</h2>
+    <p class="hint" id="tablehint"></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Seed</th><th>Team</th><th>Record</th><th class="hm">PF</th><th>Playoffs</th><th>Bye</th><th>No. 1</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="v-seeds" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Seed odds</h2>
+    <p class="hint">Chance of finishing in each seed, with your picks applied. The red line marks the playoff cut.</p>
+    <div class="tablewrap">
+      <table class="seedgrid"><thead id="seedhead"></thead><tbody id="seedrows"></tbody></table>
+    </div>
+  </section>
+
+  <section class="view" id="v-bracket" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Likely playoff bracket</h2>
+    <p class="hint">Most common outcomes in the simulation, with your picks applied. Assumes seeds 1–2 get byes and the first round is 3 vs 6 and 4 vs 5.</p>
+    <div class="bracket" id="bracket"></div>
+  </section>
+
+  <section class="view" id="v-points" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Points race</h2>
+    <p class="hint">Who finishes the regular season (through week 14) with the most total points. Your matchup picks don't change this race; it depends on how many points each team scores.</p>
+    <div class="tablewrap">
+      <table class="ptable">
+        <thead><tr><th>#</th><th>Team</th><th>Pts for</th><th class="hm">Behind</th><th>Proj. final</th><th class="rg hm">Likely final range</th><th>Most pts</th></tr></thead>
+        <tbody id="ptsrows"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="ptsnote"></p>
+    <h3 class="subhead">League history</h3>
+    <p class="hint" style="text-align:center;max-width:64ch;margin:0 auto">Derrick's 67.94-point lead after week 13 is the biggest in league history. The leader after week 13 has won four of five. The exception was last year, when Wayne made up 20.6 in the final week.</p>
+    <div class="tablewrap">
+      <table class="htable">
+        <thead><tr><th>Year</th><th>Wk 13 leader</th><th>Lead</th><th>Champ</th><th class="hm">Was back</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td>John</td><td>30.9</td><td>John ✓</td><td class="hm">—</td></tr>
+          <tr><td>2022</td><td>Thomas</td><td>12.8</td><td>Thomas ✓</td><td class="hm">—</td></tr>
+          <tr><td>2023</td><td>Thomas</td><td>34.1</td><td>Thomas ✓</td><td class="hm">—</td></tr>
+          <tr><td>2024</td><td>John</td><td>57.2</td><td>John ✓</td><td class="hm">—</td></tr>
+          <tr><td>2025</td><td>Bryan</td><td>20.6</td><td>Wayne</td><td class="hm">20.6</td></tr>
+          <tr class="now"><td>2026</td><td>Derrick</td><td>67.9</td><td>?</td><td class="hm"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap">
+      <table class="htable">
+        <thead><tr><th>Year</th><th>Champ</th><th>Deficit erased</th><th>When</th><th class="hm">Trailed</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td>John</td><td>72.70</td><td>After wk 2</td><td class="hm">Kevin</td></tr>
+          <tr><td>2022</td><td>Thomas</td><td>67.06</td><td>After wk 9</td><td class="hm">Lewis</td></tr>
+          <tr><td>2023</td><td>Thomas</td><td>59.28</td><td>After wk 3</td><td class="hm">Jake</td></tr>
+          <tr><td>2024</td><td>John</td><td><b>142.28</b></td><td>After wk 5</td><td class="hm">Ed</td></tr>
+          <tr><td>2025</td><td>Wayne</td><td><b>92.16</b></td><td>After wk 9</td><td class="hm">Bryan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="text-align:center">Most points in a regular season: 1,699.08 (Wayne, 2025). Derrick needs 82.99 in Week 14 to break it.</p>
+  </section>
+
+  <section class="view" id="v-trend" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Odds over time</h2>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Which race">
+        <button class="m-po" aria-pressed="true">Playoffs<span class="lg"> (top 6)</span></button>
+        <button class="m-bye" aria-pressed="false"><span class="lg">First-round </span>Bye<span class="lg"> (top 2)</span></button>
+      </div>
+    </div>
+    <p class="hint">Each team's odds as they stood after each week, rebuilt from that week's scores. Tap up to four teams to highlight them. A dashed segment shows week 14 when you've picked winners.</p>
+    <div class="chips" id="chips"></div>
+    <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Line chart of playoff odds by week"></svg><div class="tip" id="tip" hidden></div></div>
+  </section>
+
+  <section class="view" id="v-luck" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Luck index</h2>
+    <p class="hint">All-play record is how each team would stand if it had played all 11 other teams every week. Luck is actual wins minus the wins that all-play rate would predict.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Team</th><th>Record</th><th>All-play</th><th class="hm">Exp. wins</th><th>Luck</th><th class="hm"></th></tr></thead>
+        <tbody id="luckrows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="v-swap" hidden>
+    <div class="labtag">Playoff Lab</div>
+    <div class="subnav" role="navigation" aria-label="Playoff Lab">
+      <a href="#scenario">Scenario builder <span class="beta">Beta</span></a><a href="#rooting">Who to root for</a><a href="#odds">Odds</a><a href="#seeds">Seeds</a><a href="#bracket">Bracket</a><a href="#points">Points race</a><a href="#trend">Over time</a><a href="#luck">Luck index</a><a href="#swap">Schedule swap</a>
+    </div>
+    <h2>Schedule swap</h2>
+    <p class="hint" id="swdek"></p>
+    <div class="swnotes" id="swnotes"></div>
+    <div class="panel">
+      <div class="row2"><label for="swwho">Manager</label><select id="swwho"></select></div>
+      <p class="swlead" id="swlead"></p>
+      <div class="swrows" id="swrows"></div>
+    </div>
+    <h3 class="subhead">The full grid</h3>
+    <p class="hint" style="text-align:center">Each row is a manager's scores; each column is the schedule they play. The boxed cell is the real record. Tap a row to load it above.</p>
+    <div class="swgrid"><table class="swheat" id="swheat"></table></div>
+    <div class="swlegend" id="swlegend"></div>
+    <div class="swtwo">
+      <div class="tablewrap swbox"><h3 class="subhead">Luck</h3><p class="hint">Actual wins minus wins on an average schedule.</p><div class="swbars" id="swluck"></div></div>
+      <div class="tablewrap swbox"><h3 class="subhead">Kindest schedules</h3><p class="hint">Wins the other 11 would average with each schedule.</p><div class="swbars" id="swkind"></div></div>
+    </div>
+    <p class="hint" id="swmethod" style="text-align:center;max-width:64ch;margin:0 auto"></p>
+  </section>
+
+  <div class="notes">
+    <p><strong>How this works</strong></p>
+    <p>Odds come from 640,000 simulations of Week 14 on the real schedule. Each team's scoring level starts from this season's average, then gets pulled strongly toward the league average. In our 2021–2025 archive, only about a fifth of a team's first-half scoring edge carried into weeks 9–14, so hot starts are expected to cool off. Weekly scores swing by about ±22 points, the league's historical spread.</p>
+    <p>Seeding uses record, then points-for. Divisions only affect the schedule, not seeding, so ESPN's standings page can show a different order.</p>
+    <p>The model was tested against all five past seasons, week by week. Its odds for the points leader holding on matched what happened (45% predicted, 43% actual).</p>
+    <p>Win chances come from this simulation. ESPN projections are the sum of each team's current starters, and lineups can still change. Odds over time show each week's published odds. The model doesn't account for injuries for any team. These are estimates, not guarantees. Treat any number as about ±2 points. Clinch and elimination calls come from exact math, not the simulation.</p>
+    <p>Updated Thursday, Dec 10, 2026, after Week 13. Week 14 win chances use ESPN's projections as of Thursday afternoon as each team's expected score, with about ±22 points of game-day spread. The season model described above is used for the odds history.</p>
+  </div>
+
+</main>
+<script>
+const D=
+{"teams":[{"k":"VBB","name":"Ed","w":11,"l":2,"pf":1548.16,"team":"Van Buren Boys"},{"k":"SM","name":"Josh","w":10,"l":3,"pf":1467.68,"team":"Shooter Mcgavin"},{"k":"TH","name":"John","w":8,"l":5,"pf":1441.46,"team":"Team Human"},{"k":"DD","name":"Hannah","w":8,"l":5,"pf":1372.84,"team":"Double Ds"},{"k":"UD","name":"Derrick","w":9,"l":4,"pf":1616.1,"team":"Uncle D"},{"k":"BF","name":"Brett","w":6,"l":7,"pf":1439.72,"team":"B-Frizz"},{"k":"PH","name":"Wayne","w":7,"l":6,"pf":1379.44,"team":"Phins 1-16"},{"k":"DZ","name":"Dawson","w":4,"l":9,"pf":1300.72,"team":"4th and Dawz"},{"k":"BRY","name":"Bryan","w":7,"l":6,"pf":1134.14,"team":"brybrybaggins"},{"k":"TR","name":"Lewis","w":4,"l":9,"pf":1284.36,"team":"Tractorcito"},{"k":"SHOE","name":"Kyle","w":3,"l":10,"pf":1226.74,"team":"For The Shoe"},{"k":"DYC","name":"Castano","w":1,"l":12,"pf":1244.52,"team":"Disrespect Ya Chick"}],"games":[{"a":"DD","h":"SM"},{"a":"DYC","h":"DZ"},{"a":"BRY","h":"TR"},{"a":"SHOE","h":"TH"},{"a":"BF","h":"PH"},{"a":"UD","h":"VBB"}],"proj":{"VBB":{"pts":101.86},"SM":{"pts":116.69},"TH":{"pts":99.21},"DD":{"pts":96.88},"UD":{"pts":124.66},"BF":{"pts":103.65},"PH":{"pts":108.64},"DZ":{"pts":100.05},"BRY":{"pts":102.41},"TR":{"pts":75.47},"SHOE":{"pts":96.5},"DYC":{"pts":114.59}},"projAt":"Thu 1:35 PM","luck":[{"k":"VBB","apw":100,"apl":43,"exp":9.09,"luck":1.91},{"k":"SM","apw":90,"apl":53,"exp":8.18,"luck":1.82},{"k":"TH","apw":82,"apl":61,"exp":7.45,"luck":0.55},{"k":"DD","apw":70,"apl":73,"exp":6.36,"luck":1.64},{"k":"UD","apw":108,"apl":35,"exp":9.82,"luck":-0.82},{"k":"BF","apw":76,"apl":67,"exp":6.91,"luck":-0.91},{"k":"PH","apw":76,"apl":67,"exp":6.91,"luck":0.09},{"k":"DZ","apw":63,"apl":80,"exp":5.73,"luck":-1.73},{"k":"BRY","apw":41,"apl":102,"exp":3.73,"luck":3.27},{"k":"TR","apw":54,"apl":89,"exp":4.91,"luck":-0.91},{"k":"SHOE","apw":49,"apl":94,"exp":4.45,"luck":-1.45},{"k":"DYC","apw":49,"apl":94,"exp":4.45,"luck":-3.45}],"combos":[{"n":2083,"seeds":[[2083,0,0,0,0,0,0,0,0,0,0,0],[0,2083,0,0,0,0,0,0,0,0,0,0],[0,0,0,2083,0,0,0,0,0,0,0,0],[0,0,0,0,168,1915,0,0,0,0,0,0],[0,0,2083,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2083,0,0,0,0],[0,0,0,0,1915,168,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1955,128,0,0],[0,0,0,0,0,0,2083,0,0,0,0,0],[0,0,0,0,0,0,0,0,128,1955,0,0],[0,0,0,0,0,0,0,0,0,0,2083,0],[0,0,0,0,0,0,0,0,0,0,0,2083]],"p36":[[4,3,1915],[4,6,168]],"p45":[[2,6,1915],[2,3,168]]},{"n":713,"seeds":[[713,0,0,0,0,0,0,0,0,0,0,0],[0,713,0,0,0,0,0,0,0,0,0,0],[0,0,0,708,5,0,0,0,0,0,0,0],[0,0,0,5,708,0,0,0,0,0,0,0],[0,0,713,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,713,0,0,0,0],[0,0,0,0,0,713,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,658,55,0,0],[0,0,0,0,0,0,713,0,0,0,0,0],[0,0,0,0,0,0,0,0,55,658,0,0],[0,0,0,0,0,0,0,0,0,0,713,0],[0,0,0,0,0,0,0,0,0,0,0,713]],"p36":[[4,6,713]],"p45":[[2,3,708],[3,2,5]]},{"n":4352,"seeds":[[4352,0,0,0,0,0,0,0,0,0,0,0],[0,4352,0,0,0,0,0,0,0,0,0,0],[0,0,0,4352,0,0,0,0,0,0,0,0],[0,0,0,0,372,3980,0,0,0,0,0,0],[0,0,4352,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,4352,0,0,0,0],[0,0,0,0,3980,372,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,4352,0,0],[0,0,0,0,0,0,4352,0,0,0,0,0],[0,0,0,0,0,0,0,0,4352,0,0,0],[0,0,0,0,0,0,0,0,0,0,4352,0],[0,0,0,0,0,0,0,0,0,0,0,4352]],"p36":[[4,3,3980],[4,6,372]],"p45":[[2,6,3980],[2,3,372]]},{"n":1694,"seeds":[[1694,0,0,0,0,0,0,0,0,0,0,0],[0,1694,0,0,0,0,0,0,0,0,0,0],[0,0,0,1688,6,0,0,0,0,0,0,0],[0,0,0,6,1688,0,0,0,0,0,0,0],[0,0,1694,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1694,0,0,0,0],[0,0,0,0,0,1694,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1694,0,0],[0,0,0,0,0,0,1694,0,0,0,0,0],[0,0,0,0,0,0,0,0,1694,0,0,0],[0,0,0,0,0,0,0,0,0,0,1694,0],[0,0,0,0,0,0,0,0,0,0,0,1694]],"p36":[[4,6,1694]],"p45":[[2,3,1688],[3,2,6]]},{"n":8570,"seeds":[[8570,0,0,0,0,0,0,0,0,0,0,0],[0,8570,0,0,0,0,0,0,0,0,0,0],[0,0,0,8570,0,0,0,0,0,0,0,0],[0,0,0,0,695,7875,0,0,0,0,0,0],[0,0,8570,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,8570,0,0,0,0],[0,0,0,0,7875,695,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,8570,0,0,0],[0,0,0,0,0,0,8570,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,8570,0,0],[0,0,0,0,0,0,0,0,0,0,8570,0],[0,0,0,0,0,0,0,0,0,0,0,8570]],"p36":[[4,3,7875],[4,6,695]],"p45":[[2,6,7875],[2,3,695]]},{"n":3059,"seeds":[[3059,0,0,0,0,0,0,0,0,0,0,0],[0,3059,0,0,0,0,0,0,0,0,0,0],[0,0,0,3046,13,0,0,0,0,0,0,0],[0,0,0,13,3046,0,0,0,0,0,0,0],[0,0,3059,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3059,0,0,0,0],[0,0,0,0,0,3059,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,3059,0,0,0],[0,0,0,0,0,0,3059,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,3059,0,0],[0,0,0,0,0,0,0,0,0,0,3059,0],[0,0,0,0,0,0,0,0,0,0,0,3059]],"p36":[[4,6,3059]],"p45":[[2,3,3046],[3,2,13]]},{"n":18216,"seeds":[[18216,0,0,0,0,0,0,0,0,0,0,0],[0,18216,0,0,0,0,0,0,0,0,0,0],[0,0,0,18216,0,0,0,0,0,0,0,0],[0,0,0,0,1494,16722,0,0,0,0,0,0],[0,0,18216,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,18216,0,0,0,0],[0,0,0,0,16722,1494,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,16670,1546,0,0],[0,0,0,0,0,0,18216,0,0,0,0,0],[0,0,0,0,0,0,0,0,1546,16670,0,0],[0,0,0,0,0,0,0,0,0,0,18216,0],[0,0,0,0,0,0,0,0,0,0,0,18216]],"p36":[[4,3,16722],[4,6,1494]],"p45":[[2,6,16722],[2,3,1494]]},{"n":6419,"seeds":[[6419,0,0,0,0,0,0,0,0,0,0,0],[0,6419,0,0,0,0,0,0,0,0,0,0],[0,0,0,6375,44,0,0,0,0,0,0,0],[0,0,0,44,6375,0,0,0,0,0,0,0],[0,0,6419,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,6419,0,0,0,0],[0,0,0,0,0,6419,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,5885,534,0,0],[0,0,0,0,0,0,6419,0,0,0,0,0],[0,0,0,0,0,0,0,0,534,5885,0,0],[0,0,0,0,0,0,0,0,0,0,6419,0],[0,0,0,0,0,0,0,0,0,0,0,6419]],"p36":[[4,6,6419]],"p45":[[2,3,6375],[3,2,44]]},{"n":1862,"seeds":[[1862,0,0,0,0,0,0,0,0,0,0,0],[0,1862,0,0,0,0,0,0,0,0,0,0],[0,0,0,1599,252,11,0,0,0,0,0,0],[0,0,0,6,144,1712,0,0,0,0,0,0],[0,0,1862,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1862,0,0,0,0],[0,0,0,257,1466,139,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1712,150,0,0],[0,0,0,0,0,0,1862,0,0,0,0,0],[0,0,0,0,0,0,0,0,150,1712,0,0],[0,0,0,0,0,0,0,0,0,0,1862,0],[0,0,0,0,0,0,0,0,0,0,0,1862]],"p36":[[4,3,1712],[4,6,139],[4,2,11]],"p45":[[2,6,1465],[6,2,247],[2,3,134],[6,3,10],[3,2,5],[3,6,1]]},{"n":670,"seeds":[[670,0,0,0,0,0,0,0,0,0,0,0],[0,670,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,579,91,0,0,0,0,0,0],[0,0,0,670,0,0,0,0,0,0,0,0],[0,0,670,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,670,0,0,0,0],[0,0,0,0,91,579,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,612,58,0,0],[0,0,0,0,0,0,670,0,0,0,0,0],[0,0,0,0,0,0,0,0,58,612,0,0],[0,0,0,0,0,0,0,0,0,0,670,0],[0,0,0,0,0,0,0,0,0,0,0,670]],"p36":[[4,6,579],[4,2,91]],"p45":[[3,2,579],[3,6,91]]},{"n":3855,"seeds":[[3855,0,0,0,0,0,0,0,0,0,0,0],[0,3855,0,0,0,0,0,0,0,0,0,0],[0,0,0,3334,498,23,0,0,0,0,0,0],[0,0,0,11,348,3496,0,0,0,0,0,0],[0,0,3855,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3855,0,0,0,0],[0,0,0,510,3009,336,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,3782,73,0],[0,0,0,0,0,0,3855,0,0,0,0,0],[0,0,0,0,0,0,0,0,3855,0,0,0],[0,0,0,0,0,0,0,0,0,73,3782,0],[0,0,0,0,0,0,0,0,0,0,0,3855]],"p36":[[4,3,3496],[4,6,336],[4,2,23]],"p45":[[2,6,3006],[6,2,490],[2,3,328],[6,3,20],[3,2,8],[3,6,3]]},{"n":1382,"seeds":[[1382,0,0,0,0,0,0,0,0,0,0,0],[0,1382,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1186,196,0,0,0,0,0,0],[0,0,0,1382,0,0,0,0,0,0,0,0],[0,0,1382,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1382,0,0,0,0],[0,0,0,0,196,1186,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1355,27,0],[0,0,0,0,0,0,1382,0,0,0,0,0],[0,0,0,0,0,0,0,0,1382,0,0,0],[0,0,0,0,0,0,0,0,0,27,1355,0],[0,0,0,0,0,0,0,0,0,0,0,1382]],"p36":[[4,6,1186],[4,2,196]],"p45":[[3,2,1186],[3,6,196]]},{"n":7523,"seeds":[[7523,0,0,0,0,0,0,0,0,0,0,0],[0,7523,0,0,0,0,0,0,0,0,0,0],[0,0,0,6420,1060,43,0,0,0,0,0,0],[0,0,0,29,671,6823,0,0,0,0,0,0],[0,0,7523,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,7523,0,0,0,0],[0,0,0,1074,5792,657,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,7523,0,0,0],[0,0,0,0,0,0,7523,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,5672,1851,0],[0,0,0,0,0,0,0,0,0,1851,5672,0],[0,0,0,0,0,0,0,0,0,0,0,7523]],"p36":[[4,3,6823],[4,6,657],[4,2,43]],"p45":[[2,6,5781],[6,2,1042],[2,3,639],[6,3,32],[3,2,18],[3,6,11]]},{"n":2659,"seeds":[[2659,0,0,0,0,0,0,0,0,0,0,0],[0,2659,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,2269,390,0,0,0,0,0,0],[0,0,0,2659,0,0,0,0,0,0,0,0],[0,0,2659,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2659,0,0,0,0],[0,0,0,0,390,2269,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,2659,0,0,0],[0,0,0,0,0,0,2659,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1983,676,0],[0,0,0,0,0,0,0,0,0,676,1983,0],[0,0,0,0,0,0,0,0,0,0,0,2659]],"p36":[[4,6,2269],[4,2,390]],"p45":[[3,2,2269],[3,6,390]]},{"n":16081,"seeds":[[16081,0,0,0,0,0,0,0,0,0,0,0],[0,16081,0,0,0,0,0,0,0,0,0,0],[0,0,0,13760,2254,67,0,0,0,0,0,0],[0,0,0,45,1371,14665,0,0,0,0,0,0],[0,0,16081,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,16081,0,0,0,0],[0,0,0,2276,12456,1349,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,14606,1337,138,0],[0,0,0,0,0,0,16081,0,0,0,0,0],[0,0,0,0,0,0,0,0,1281,10839,3961,0],[0,0,0,0,0,0,0,0,194,3905,11982,0],[0,0,0,0,0,0,0,0,0,0,0,16081]],"p36":[[4,3,14665],[4,6,1349],[4,2,67]],"p45":[[2,6,12442],[6,2,2223],[2,3,1318],[6,3,53],[3,2,31],[3,6,14]]},{"n":5574,"seeds":[[5574,0,0,0,0,0,0,0,0,0,0,0],[0,5574,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,4833,741,0,0,0,0,0,0],[0,0,0,5574,0,0,0,0,0,0,0,0],[0,0,5574,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5574,0,0,0,0],[0,0,0,0,741,4833,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,5050,479,45,0],[0,0,0,0,0,0,5574,0,0,0,0,0],[0,0,0,0,0,0,0,0,457,3748,1369,0],[0,0,0,0,0,0,0,0,67,1347,4160,0],[0,0,0,0,0,0,0,0,0,0,0,5574]],"p36":[[4,6,4833],[4,2,741]],"p45":[[3,2,4833],[3,6,741]]},{"n":1637,"seeds":[[1637,0,0,0,0,0,0,0,0,0,0,0],[0,1637,0,0,0,0,0,0,0,0,0,0],[0,0,0,1637,0,0,0,0,0,0,0,0],[0,0,0,0,1637,0,0,0,0,0,0,0],[0,0,1637,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1637,0,0,0,0,0,0],[0,0,0,0,0,0,1637,0,0,0,0,0],[0,0,0,0,0,0,0,0,1503,134,0,0],[0,0,0,0,0,0,0,1637,0,0,0,0],[0,0,0,0,0,0,0,0,134,1503,0,0],[0,0,0,0,0,0,0,0,0,0,1637,0],[0,0,0,0,0,0,0,0,0,0,0,1637]],"p36":[[4,5,1637]],"p45":[[2,3,1637]]},{"n":558,"seeds":[[558,0,0,0,0,0,0,0,0,0,0,0],[0,558,0,0,0,0,0,0,0,0,0,0],[0,0,0,554,4,0,0,0,0,0,0,0],[0,0,0,4,554,0,0,0,0,0,0,0],[0,0,558,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,558,0,0,0,0,0,0],[0,0,0,0,0,0,558,0,0,0,0,0],[0,0,0,0,0,0,0,0,511,47,0,0],[0,0,0,0,0,0,0,558,0,0,0,0],[0,0,0,0,0,0,0,0,47,511,0,0],[0,0,0,0,0,0,0,0,0,0,558,0],[0,0,0,0,0,0,0,0,0,0,0,558]],"p36":[[4,5,558]],"p45":[[2,3,554],[3,2,4]]},{"n":3421,"seeds":[[3421,0,0,0,0,0,0,0,0,0,0,0],[0,3421,0,0,0,0,0,0,0,0,0,0],[0,0,0,3421,0,0,0,0,0,0,0,0],[0,0,0,0,3421,0,0,0,0,0,0,0],[0,0,3421,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,3421,0,0,0,0,0,0],[0,0,0,0,0,0,3421,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,3421,0,0],[0,0,0,0,0,0,0,3421,0,0,0,0],[0,0,0,0,0,0,0,0,3421,0,0,0],[0,0,0,0,0,0,0,0,0,0,3421,0],[0,0,0,0,0,0,0,0,0,0,0,3421]],"p36":[[4,5,3421]],"p45":[[2,3,3421]]},{"n":1201,"seeds":[[1201,0,0,0,0,0,0,0,0,0,0,0],[0,1201,0,0,0,0,0,0,0,0,0,0],[0,0,0,1191,10,0,0,0,0,0,0,0],[0,0,0,10,1191,0,0,0,0,0,0,0],[0,0,1201,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1201,0,0,0,0,0,0],[0,0,0,0,0,0,1201,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1201,0,0],[0,0,0,0,0,0,0,1201,0,0,0,0],[0,0,0,0,0,0,0,0,1201,0,0,0],[0,0,0,0,0,0,0,0,0,0,1201,0],[0,0,0,0,0,0,0,0,0,0,0,1201]],"p36":[[4,5,1201]],"p45":[[2,3,1191],[3,2,10]]},{"n":6631,"seeds":[[6631,0,0,0,0,0,0,0,0,0,0,0],[0,6631,0,0,0,0,0,0,0,0,0,0],[0,0,0,6631,0,0,0,0,0,0,0,0],[0,0,0,0,6631,0,0,0,0,0,0,0],[0,0,6631,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,6631,0,0,0,0,0],[0,0,0,0,0,0,0,6631,0,0,0,0],[0,0,0,0,0,0,0,0,6631,0,0,0],[0,0,0,0,0,6631,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,6631,0,0],[0,0,0,0,0,0,0,0,0,0,6631,0],[0,0,0,0,0,0,0,0,0,0,0,6631]],"p36":[[4,8,6631]],"p45":[[2,3,6631]]},{"n":2421,"seeds":[[2421,0,0,0,0,0,0,0,0,0,0,0],[0,2421,0,0,0,0,0,0,0,0,0,0],[0,0,0,2407,14,0,0,0,0,0,0,0],[0,0,0,14,2407,0,0,0,0,0,0,0],[0,0,2421,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,2421,0,0,0,0,0],[0,0,0,0,0,0,0,2421,0,0,0,0],[0,0,0,0,0,0,0,0,2421,0,0,0],[0,0,0,0,0,2421,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2421,0,0],[0,0,0,0,0,0,0,0,0,0,2421,0],[0,0,0,0,0,0,0,0,0,0,0,2421]],"p36":[[4,8,2421]],"p45":[[2,3,2407],[3,2,14]]},{"n":13976,"seeds":[[13976,0,0,0,0,0,0,0,0,0,0,0],[0,13976,0,0,0,0,0,0,0,0,0,0],[0,0,0,13976,0,0,0,0,0,0,0,0],[0,0,0,0,13976,0,0,0,0,0,0,0],[0,0,13976,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,13976,0,0,0,0,0],[0,0,0,0,0,0,0,13976,0,0,0,0],[0,0,0,0,0,0,0,0,12806,1170,0,0],[0,0,0,0,0,13976,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1170,12806,0,0],[0,0,0,0,0,0,0,0,0,0,13976,0],[0,0,0,0,0,0,0,0,0,0,0,13976]],"p36":[[4,8,13976]],"p45":[[2,3,13976]]},{"n":5068,"seeds":[[5068,0,0,0,0,0,0,0,0,0,0,0],[0,5068,0,0,0,0,0,0,0,0,0,0],[0,0,0,5040,28,0,0,0,0,0,0,0],[0,0,0,28,5040,0,0,0,0,0,0,0],[0,0,5068,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,5068,0,0,0,0,0],[0,0,0,0,0,0,0,5068,0,0,0,0],[0,0,0,0,0,0,0,0,4669,399,0,0],[0,0,0,0,0,5068,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,399,4669,0,0],[0,0,0,0,0,0,0,0,0,0,5068,0],[0,0,0,0,0,0,0,0,0,0,0,5068]],"p36":[[4,8,5068]],"p45":[[2,3,5040],[3,2,28]]},{"n":1423,"seeds":[[1423,0,0,0,0,0,0,0,0,0,0,0],[0,1423,0,0,0,0,0,0,0,0,0,0],[0,0,0,1415,8,0,0,0,0,0,0,0],[0,0,0,8,1415,0,0,0,0,0,0,0],[0,0,1423,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1423,0,0,0,0,0,0],[0,0,0,0,0,0,1423,0,0,0,0,0],[0,0,0,0,0,0,0,0,1301,122,0,0],[0,0,0,0,0,0,0,1423,0,0,0,0],[0,0,0,0,0,0,0,0,122,1301,0,0],[0,0,0,0,0,0,0,0,0,0,1423,0],[0,0,0,0,0,0,0,0,0,0,0,1423]],"p36":[[4,5,1423]],"p45":[[2,3,1415],[3,2,8]]},{"n":486,"seeds":[[486,0,0,0,0,0,0,0,0,0,0,0],[0,486,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,486,0,0,0,0,0,0,0],[0,0,0,486,0,0,0,0,0,0,0,0],[0,0,486,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,486,0,0,0,0,0,0],[0,0,0,0,0,0,486,0,0,0,0,0],[0,0,0,0,0,0,0,0,452,34,0,0],[0,0,0,0,0,0,0,486,0,0,0,0],[0,0,0,0,0,0,0,0,34,452,0,0],[0,0,0,0,0,0,0,0,0,0,486,0],[0,0,0,0,0,0,0,0,0,0,0,486]],"p36":[[4,5,486]],"p45":[[3,2,486]]},{"n":2857,"seeds":[[2857,0,0,0,0,0,0,0,0,0,0,0],[0,2857,0,0,0,0,0,0,0,0,0,0],[0,0,0,2830,27,0,0,0,0,0,0,0],[0,0,0,27,2830,0,0,0,0,0,0,0],[0,0,2857,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,2857,0,0,0,0,0,0],[0,0,0,0,0,0,2857,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,2803,54,0],[0,0,0,0,0,0,0,2857,0,0,0,0],[0,0,0,0,0,0,0,0,2857,0,0,0],[0,0,0,0,0,0,0,0,0,54,2803,0],[0,0,0,0,0,0,0,0,0,0,0,2857]],"p36":[[4,5,2857]],"p45":[[2,3,2830],[3,2,27]]},{"n":1072,"seeds":[[1072,0,0,0,0,0,0,0,0,0,0,0],[0,1072,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1072,0,0,0,0,0,0,0],[0,0,0,1072,0,0,0,0,0,0,0,0],[0,0,1072,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1072,0,0,0,0,0,0],[0,0,0,0,0,0,1072,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1055,17,0],[0,0,0,0,0,0,0,1072,0,0,0,0],[0,0,0,0,0,0,0,0,1072,0,0,0],[0,0,0,0,0,0,0,0,0,17,1055,0],[0,0,0,0,0,0,0,0,0,0,0,1072]],"p36":[[4,5,1072]],"p45":[[3,2,1072]]},{"n":5830,"seeds":[[5830,0,0,0,0,0,0,0,0,0,0,0],[0,5830,0,0,0,0,0,0,0,0,0,0],[0,0,0,5796,34,0,0,0,0,0,0,0],[0,0,0,34,5796,0,0,0,0,0,0,0],[0,0,5830,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,5830,0,0,0,0,0],[0,0,0,0,0,0,0,5830,0,0,0,0],[0,0,0,0,0,0,0,0,5830,0,0,0],[0,0,0,0,0,5830,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,4391,1439,0],[0,0,0,0,0,0,0,0,0,1439,4391,0],[0,0,0,0,0,0,0,0,0,0,0,5830]],"p36":[[4,8,5830]],"p45":[[2,3,5796],[3,2,34]]},{"n":2110,"seeds":[[2110,0,0,0,0,0,0,0,0,0,0,0],[0,2110,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,2110,0,0,0,0,0,0,0],[0,0,0,2110,0,0,0,0,0,0,0,0],[0,0,2110,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,2110,0,0,0,0,0],[0,0,0,0,0,0,0,2110,0,0,0,0],[0,0,0,0,0,0,0,0,2110,0,0,0],[0,0,0,0,0,2110,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1606,504,0],[0,0,0,0,0,0,0,0,0,504,1606,0],[0,0,0,0,0,0,0,0,0,0,0,2110]],"p36":[[4,8,2110]],"p45":[[3,2,2110]]},{"n":12363,"seeds":[[12363,0,0,0,0,0,0,0,0,0,0,0],[0,12363,0,0,0,0,0,0,0,0,0,0],[0,0,0,12282,81,0,0,0,0,0,0,0],[0,0,0,81,12282,0,0,0,0,0,0,0],[0,0,12363,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,12363,0,0,0,0,0],[0,0,0,0,0,0,0,12363,0,0,0,0],[0,0,0,0,0,0,0,0,11227,1037,99,0],[0,0,0,0,0,12363,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,989,8291,3083,0],[0,0,0,0,0,0,0,0,147,3035,9181,0],[0,0,0,0,0,0,0,0,0,0,0,12363]],"p36":[[4,8,12363]],"p45":[[2,3,12282],[3,2,81]]},{"n":4319,"seeds":[[4319,0,0,0,0,0,0,0,0,0,0,0],[0,4319,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,4319,0,0,0,0,0,0,0],[0,0,0,4319,0,0,0,0,0,0,0,0],[0,0,4319,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,4319,0,0,0,0,0],[0,0,0,0,0,0,0,4319,0,0,0,0],[0,0,0,0,0,0,0,0,3903,372,44,0],[0,0,0,0,0,4319,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,367,2875,1077,0],[0,0,0,0,0,0,0,0,49,1072,3198,0],[0,0,0,0,0,0,0,0,0,0,0,4319]],"p36":[[4,8,4319]],"p45":[[3,2,4319]]},{"n":6858,"seeds":[[6631,227,0,0,0,0,0,0,0,0,0,0],[227,6631,0,0,0,0,0,0,0,0,0,0],[0,0,0,6858,0,0,0,0,0,0,0,0],[0,0,0,0,563,6295,0,0,0,0,0,0],[0,0,6858,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,6858,0,0,0,0],[0,0,0,0,6295,563,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,6403,455,0,0],[0,0,0,0,0,0,6858,0,0,0,0,0],[0,0,0,0,0,0,0,0,455,6403,0,0],[0,0,0,0,0,0,0,0,0,0,6858,0],[0,0,0,0,0,0,0,0,0,0,0,6858]],"p36":[[4,3,6295],[4,6,563]],"p45":[[2,6,6295],[2,3,563]]},{"n":2455,"seeds":[[2455,0,0,0,0,0,0,0,0,0,0,0],[0,0,2455,0,0,0,0,0,0,0,0,0],[0,0,0,2440,15,0,0,0,0,0,0,0],[0,0,0,15,2440,0,0,0,0,0,0,0],[0,2455,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2455,0,0,0,0],[0,0,0,0,0,2455,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,2269,186,0,0],[0,0,0,0,0,0,2455,0,0,0,0,0],[0,0,0,0,0,0,0,0,186,2269,0,0],[0,0,0,0,0,0,0,0,0,0,2455,0],[0,0,0,0,0,0,0,0,0,0,0,2455]],"p36":[[1,6,2455]],"p45":[[2,3,2440],[3,2,15]]},{"n":14241,"seeds":[[13786,455,0,0,0,0,0,0,0,0,0,0],[455,13786,0,0,0,0,0,0,0,0,0,0],[0,0,0,14241,0,0,0,0,0,0,0,0],[0,0,0,0,1174,13067,0,0,0,0,0,0],[0,0,14241,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,14241,0,0,0,0],[0,0,0,0,13067,1174,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,14241,0,0],[0,0,0,0,0,0,14241,0,0,0,0,0],[0,0,0,0,0,0,0,0,14241,0,0,0],[0,0,0,0,0,0,0,0,0,0,14241,0],[0,0,0,0,0,0,0,0,0,0,0,14241]],"p36":[[4,3,13067],[4,6,1174]],"p45":[[2,6,13067],[2,3,1174]]},{"n":5085,"seeds":[[5085,0,0,0,0,0,0,0,0,0,0,0],[0,0,5085,0,0,0,0,0,0,0,0,0],[0,0,0,5057,28,0,0,0,0,0,0,0],[0,0,0,28,5057,0,0,0,0,0,0,0],[0,5085,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5085,0,0,0,0],[0,0,0,0,0,5085,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,5085,0,0],[0,0,0,0,0,0,5085,0,0,0,0,0],[0,0,0,0,0,0,0,0,5085,0,0,0],[0,0,0,0,0,0,0,0,0,0,5085,0],[0,0,0,0,0,0,0,0,0,0,0,5085]],"p36":[[1,6,5085]],"p45":[[2,3,5057],[3,2,28]]},{"n":28039,"seeds":[[27181,858,0,0,0,0,0,0,0,0,0,0],[858,27181,0,0,0,0,0,0,0,0,0,0],[0,0,0,28039,0,0,0,0,0,0,0,0],[0,0,0,0,2303,25736,0,0,0,0,0,0],[0,0,28039,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,28039,0,0,0,0],[0,0,0,0,25736,2303,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,28039,0,0,0],[0,0,0,0,0,0,28039,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,28039,0,0],[0,0,0,0,0,0,0,0,0,0,28039,0],[0,0,0,0,0,0,0,0,0,0,0,28039]],"p36":[[4,3,25736],[4,6,2303]],"p45":[[2,6,25736],[2,3,2303]]},{"n":10106,"seeds":[[10106,0,0,0,0,0,0,0,0,0,0,0],[0,0,10106,0,0,0,0,0,0,0,0,0],[0,0,0,10030,76,0,0,0,0,0,0,0],[0,0,0,76,10030,0,0,0,0,0,0,0],[0,10106,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,10106,0,0,0,0],[0,0,0,0,0,10106,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,10106,0,0,0],[0,0,0,0,0,0,10106,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,10106,0,0],[0,0,0,0,0,0,0,0,0,0,10106,0],[0,0,0,0,0,0,0,0,0,0,0,10106]],"p36":[[1,6,10106]],"p45":[[2,3,10030],[3,2,76]]},{"n":59210,"seeds":[[57401,1809,0,0,0,0,0,0,0,0,0,0],[1809,57401,0,0,0,0,0,0,0,0,0,0],[0,0,0,59210,0,0,0,0,0,0,0,0],[0,0,0,0,5005,54205,0,0,0,0,0,0],[0,0,59210,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,59210,0,0,0,0],[0,0,0,0,54205,5005,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,54258,4952,0,0],[0,0,0,0,0,0,59210,0,0,0,0,0],[0,0,0,0,0,0,0,0,4952,54258,0,0],[0,0,0,0,0,0,0,0,0,0,59210,0],[0,0,0,0,0,0,0,0,0,0,0,59210]],"p36":[[4,3,54205],[4,6,5005]],"p45":[[2,6,54205],[2,3,5005]]},{"n":20950,"seeds":[[20950,0,0,0,0,0,0,0,0,0,0,0],[0,0,20950,0,0,0,0,0,0,0,0,0],[0,0,0,20812,138,0,0,0,0,0,0,0],[0,0,0,138,20812,0,0,0,0,0,0,0],[0,20950,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,20950,0,0,0,0],[0,0,0,0,0,20950,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,19196,1754,0,0],[0,0,0,0,0,0,20950,0,0,0,0,0],[0,0,0,0,0,0,0,0,1754,19196,0,0],[0,0,0,0,0,0,0,0,0,0,20950,0],[0,0,0,0,0,0,0,0,0,0,0,20950]],"p36":[[1,6,20950]],"p45":[[2,3,20812],[3,2,138]]},{"n":5981,"seeds":[[5788,193,0,0,0,0,0,0,0,0,0,0],[193,5788,0,0,0,0,0,0,0,0,0,0],[0,0,0,5148,790,43,0,0,0,0,0,0],[0,0,0,20,531,5430,0,0,0,0,0,0],[0,0,5981,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5981,0,0,0,0],[0,0,0,813,4660,508,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,5561,420,0,0],[0,0,0,0,0,0,5981,0,0,0,0,0],[0,0,0,0,0,0,0,0,420,5561,0,0],[0,0,0,0,0,0,0,0,0,0,5981,0],[0,0,0,0,0,0,0,0,0,0,0,5981]],"p36":[[4,3,5430],[4,6,508],[4,2,43]],"p45":[[2,6,4652],[6,2,778],[2,3,496],[6,3,35],[3,2,12],[3,6,8]]},{"n":2030,"seeds":[[2030,0,0,0,0,0,0,0,0,0,0,0],[0,0,2030,0,0,0,0,0,0,0,0,0],[0,0,0,0,1737,293,0,0,0,0,0,0],[0,0,0,2030,0,0,0,0,0,0,0,0],[0,2030,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2030,0,0,0,0],[0,0,0,0,293,1737,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1884,146,0,0],[0,0,0,0,0,0,2030,0,0,0,0,0],[0,0,0,0,0,0,0,0,146,1884,0,0],[0,0,0,0,0,0,0,0,0,0,2030,0],[0,0,0,0,0,0,0,0,0,0,0,2030]],"p36":[[1,6,1737],[1,2,293]],"p45":[[3,2,1737],[3,6,293]]},{"n":12486,"seeds":[[12121,365,0,0,0,0,0,0,0,0,0,0],[365,12121,0,0,0,0,0,0,0,0,0,0],[0,0,0,10707,1728,51,0,0,0,0,0,0],[0,0,0,45,1107,11334,0,0,0,0,0,0],[0,0,12486,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,12486,0,0,0,0],[0,0,0,1734,9651,1101,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,12234,252,0],[0,0,0,0,0,0,12486,0,0,0,0,0],[0,0,0,0,0,0,0,0,12486,0,0,0],[0,0,0,0,0,0,0,0,0,252,12234,0],[0,0,0,0,0,0,0,0,0,0,0,12486]],"p36":[[4,3,11334],[4,6,1101],[4,2,51]],"p45":[[2,6,9639],[6,2,1695],[2,3,1068],[6,3,39],[3,2,33],[3,6,12]]},{"n":4531,"seeds":[[4531,0,0,0,0,0,0,0,0,0,0,0],[0,0,4531,0,0,0,0,0,0,0,0,0],[0,0,0,0,3852,679,0,0,0,0,0,0],[0,0,0,4531,0,0,0,0,0,0,0,0],[0,4531,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,4531,0,0,0,0],[0,0,0,0,679,3852,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,4457,74,0],[0,0,0,0,0,0,4531,0,0,0,0,0],[0,0,0,0,0,0,0,0,4531,0,0,0],[0,0,0,0,0,0,0,0,0,74,4457,0],[0,0,0,0,0,0,0,0,0,0,0,4531]],"p36":[[1,6,3852],[1,2,679]],"p45":[[3,2,3852],[3,6,679]]},{"n":24471,"seeds":[[23680,791,0,0,0,0,0,0,0,0,0,0],[791,23680,0,0,0,0,0,0,0,0,0,0],[0,0,0,21002,3343,126,0,0,0,0,0,0],[0,0,0,73,2068,22330,0,0,0,0,0,0],[0,0,24471,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,24471,0,0,0,0],[0,0,0,3396,19060,2015,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,24471,0,0,0],[0,0,0,0,0,0,24471,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,18447,6024,0],[0,0,0,0,0,0,0,0,0,6024,18447,0],[0,0,0,0,0,0,0,0,0,0,0,24471]],"p36":[[4,3,22330],[4,6,2015],[4,2,126]],"p45":[[2,6,19039],[6,2,3291],[2,3,1963],[6,3,105],[3,2,52],[3,6,21]]},{"n":8785,"seeds":[[8785,0,0,0,0,0,0,0,0,0,0,0],[0,0,8785,0,0,0,0,0,0,0,0,0],[0,0,0,0,7517,1268,0,0,0,0,0,0],[0,0,0,8785,0,0,0,0,0,0,0,0],[0,8785,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,8785,0,0,0,0],[0,0,0,0,1268,7517,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,8785,0,0,0],[0,0,0,0,0,0,8785,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,6632,2153,0],[0,0,0,0,0,0,0,0,0,2153,6632,0],[0,0,0,0,0,0,0,0,0,0,0,8785]],"p36":[[1,6,7517],[1,2,1268]],"p45":[[3,2,7517],[3,6,1268]]},{"n":51830,"seeds":[[50109,1721,0,0,0,0,0,0,0,0,0,0],[1721,50109,0,0,0,0,0,0,0,0,0,0],[0,0,0,44422,7150,258,0,0,0,0,0,0],[0,0,0,163,4488,47179,0,0,0,0,0,0],[0,0,51830,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,51830,0,0,0,0],[0,0,0,7245,40192,4393,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,46921,4435,474,0],[0,0,0,0,0,0,51830,0,0,0,0,0],[0,0,0,0,0,0,0,0,4158,34934,12738,0],[0,0,0,0,0,0,0,0,751,12461,38618,0],[0,0,0,0,0,0,0,0,0,0,0,51830]],"p36":[[4,3,47179],[4,6,4393],[4,2,258]],"p45":[[2,6,40146],[6,2,7033],[2,3,4276],[6,3,212],[3,2,117],[3,6,46]]},{"n":18899,"seeds":[[18899,0,0,0,0,0,0,0,0,0,0,0],[0,0,18899,0,0,0,0,0,0,0,0,0],[0,0,0,0,16219,2680,0,0,0,0,0,0],[0,0,0,18899,0,0,0,0,0,0,0,0],[0,18899,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,18899,0,0,0,0],[0,0,0,0,2680,16219,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,17092,1623,184,0],[0,0,0,0,0,0,18899,0,0,0,0,0],[0,0,0,0,0,0,0,0,1529,12643,4727,0],[0,0,0,0,0,0,0,0,278,4633,13988,0],[0,0,0,0,0,0,0,0,0,0,0,18899]],"p36":[[1,6,16219],[1,2,2680]],"p45":[[3,2,16219],[3,6,2680]]},{"n":5345,"seeds":[[5176,169,0,0,0,0,0,0,0,0,0,0],[169,5176,0,0,0,0,0,0,0,0,0,0],[0,0,0,5345,0,0,0,0,0,0,0,0],[0,0,0,0,5345,0,0,0,0,0,0,0],[0,0,5345,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,5345,0,0,0,0,0,0],[0,0,0,0,0,0,5345,0,0,0,0,0],[0,0,0,0,0,0,0,0,4924,421,0,0],[0,0,0,0,0,0,0,5345,0,0,0,0],[0,0,0,0,0,0,0,0,421,4924,0,0],[0,0,0,0,0,0,0,0,0,0,5345,0],[0,0,0,0,0,0,0,0,0,0,0,5345]],"p36":[[4,5,5345]],"p45":[[2,3,5345]]},{"n":1922,"seeds":[[1922,0,0,0,0,0,0,0,0,0,0,0],[0,0,1922,0,0,0,0,0,0,0,0,0],[0,0,0,1911,11,0,0,0,0,0,0,0],[0,0,0,11,1911,0,0,0,0,0,0,0],[0,1922,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1922,0,0,0,0,0,0],[0,0,0,0,0,0,1922,0,0,0,0,0],[0,0,0,0,0,0,0,0,1789,133,0,0],[0,0,0,0,0,0,0,1922,0,0,0,0],[0,0,0,0,0,0,0,0,133,1789,0,0],[0,0,0,0,0,0,0,0,0,0,1922,0],[0,0,0,0,0,0,0,0,0,0,0,1922]],"p36":[[1,5,1922]],"p45":[[2,3,1911],[3,2,11]]},{"n":11132,"seeds":[[10788,344,0,0,0,0,0,0,0,0,0,0],[344,10788,0,0,0,0,0,0,0,0,0,0],[0,0,0,11132,0,0,0,0,0,0,0,0],[0,0,0,0,11132,0,0,0,0,0,0,0],[0,0,11132,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,11132,0,0,0,0,0,0],[0,0,0,0,0,0,11132,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,11132,0,0],[0,0,0,0,0,0,0,11132,0,0,0,0],[0,0,0,0,0,0,0,0,11132,0,0,0],[0,0,0,0,0,0,0,0,0,0,11132,0],[0,0,0,0,0,0,0,0,0,0,0,11132]],"p36":[[4,5,11132]],"p45":[[2,3,11132]]},{"n":4073,"seeds":[[4073,0,0,0,0,0,0,0,0,0,0,0],[0,0,4073,0,0,0,0,0,0,0,0,0],[0,0,0,4041,32,0,0,0,0,0,0,0],[0,0,0,32,4041,0,0,0,0,0,0,0],[0,4073,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,4073,0,0,0,0,0,0],[0,0,0,0,0,0,4073,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,4073,0,0],[0,0,0,0,0,0,0,4073,0,0,0,0],[0,0,0,0,0,0,0,0,4073,0,0,0],[0,0,0,0,0,0,0,0,0,0,4073,0],[0,0,0,0,0,0,0,0,0,0,0,4073]],"p36":[[1,5,4073]],"p45":[[2,3,4041],[3,2,32]]},{"n":21915,"seeds":[[21245,670,0,0,0,0,0,0,0,0,0,0],[670,21245,0,0,0,0,0,0,0,0,0,0],[0,0,0,21915,0,0,0,0,0,0,0,0],[0,0,0,0,21915,0,0,0,0,0,0,0],[0,0,21915,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,21915,0,0,0,0,0],[0,0,0,0,0,0,0,21915,0,0,0,0],[0,0,0,0,0,0,0,0,21915,0,0,0],[0,0,0,0,0,21915,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,21915,0,0],[0,0,0,0,0,0,0,0,0,0,21915,0],[0,0,0,0,0,0,0,0,0,0,0,21915]],"p36":[[4,8,21915]],"p45":[[2,3,21915]]},{"n":7956,"seeds":[[7956,0,0,0,0,0,0,0,0,0,0,0],[0,0,7956,0,0,0,0,0,0,0,0,0],[0,0,0,7908,48,0,0,0,0,0,0,0],[0,0,0,48,7908,0,0,0,0,0,0,0],[0,7956,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,7956,0,0,0,0,0],[0,0,0,0,0,0,0,7956,0,0,0,0],[0,0,0,0,0,0,0,0,7956,0,0,0],[0,0,0,0,0,7956,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,7956,0,0],[0,0,0,0,0,0,0,0,0,0,7956,0],[0,0,0,0,0,0,0,0,0,0,0,7956]],"p36":[[1,8,7956]],"p45":[[2,3,7908],[3,2,48]]},{"n":45927,"seeds":[[44454,1473,0,0,0,0,0,0,0,0,0,0],[1473,44454,0,0,0,0,0,0,0,0,0,0],[0,0,0,45927,0,0,0,0,0,0,0,0],[0,0,0,0,45927,0,0,0,0,0,0,0],[0,0,45927,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,45927,0,0,0,0,0],[0,0,0,0,0,0,0,45927,0,0,0,0],[0,0,0,0,0,0,0,0,42116,3811,0,0],[0,0,0,0,0,45927,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,3811,42116,0,0],[0,0,0,0,0,0,0,0,0,0,45927,0],[0,0,0,0,0,0,0,0,0,0,0,45927]],"p36":[[4,8,45927]],"p45":[[2,3,45927]]},{"n":16507,"seeds":[[16507,0,0,0,0,0,0,0,0,0,0,0],[0,0,16507,0,0,0,0,0,0,0,0,0],[0,0,0,16392,115,0,0,0,0,0,0,0],[0,0,0,115,16392,0,0,0,0,0,0,0],[0,16507,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,16507,0,0,0,0,0],[0,0,0,0,0,0,0,16507,0,0,0,0],[0,0,0,0,0,0,0,0,15166,1341,0,0],[0,0,0,0,0,16507,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1341,15166,0,0],[0,0,0,0,0,0,0,0,0,0,16507,0],[0,0,0,0,0,0,0,0,0,0,0,16507]],"p36":[[1,8,16507]],"p45":[[2,3,16392],[3,2,115]]},{"n":4619,"seeds":[[4478,141,0,0,0,0,0,0,0,0,0,0],[141,4478,0,0,0,0,0,0,0,0,0,0],[0,0,0,4589,30,0,0,0,0,0,0,0],[0,0,0,30,4589,0,0,0,0,0,0,0],[0,0,4619,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,4619,0,0,0,0,0,0],[0,0,0,0,0,0,4619,0,0,0,0,0],[0,0,0,0,0,0,0,0,4305,314,0,0],[0,0,0,0,0,0,0,4619,0,0,0,0],[0,0,0,0,0,0,0,0,314,4305,0,0],[0,0,0,0,0,0,0,0,0,0,4619,0],[0,0,0,0,0,0,0,0,0,0,0,4619]],"p36":[[4,5,4619]],"p45":[[2,3,4589],[3,2,30]]},{"n":1638,"seeds":[[1638,0,0,0,0,0,0,0,0,0,0,0],[0,0,1638,0,0,0,0,0,0,0,0,0],[0,0,0,0,1638,0,0,0,0,0,0,0],[0,0,0,1638,0,0,0,0,0,0,0,0],[0,1638,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1638,0,0,0,0,0,0],[0,0,0,0,0,0,1638,0,0,0,0,0],[0,0,0,0,0,0,0,0,1531,107,0,0],[0,0,0,0,0,0,0,1638,0,0,0,0],[0,0,0,0,0,0,0,0,107,1531,0,0],[0,0,0,0,0,0,0,0,0,0,1638,0],[0,0,0,0,0,0,0,0,0,0,0,1638]],"p36":[[1,5,1638]],"p45":[[3,2,1638]]},{"n":9755,"seeds":[[9439,316,0,0,0,0,0,0,0,0,0,0],[316,9439,0,0,0,0,0,0,0,0,0,0],[0,0,0,9684,71,0,0,0,0,0,0,0],[0,0,0,71,9684,0,0,0,0,0,0,0],[0,0,9755,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,9755,0,0,0,0,0,0],[0,0,0,0,0,0,9755,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,9563,192,0],[0,0,0,0,0,0,0,9755,0,0,0,0],[0,0,0,0,0,0,0,0,9755,0,0,0],[0,0,0,0,0,0,0,0,0,192,9563,0],[0,0,0,0,0,0,0,0,0,0,0,9755]],"p36":[[4,5,9755]],"p45":[[2,3,9684],[3,2,71]]},{"n":3456,"seeds":[[3456,0,0,0,0,0,0,0,0,0,0,0],[0,0,3456,0,0,0,0,0,0,0,0,0],[0,0,0,0,3456,0,0,0,0,0,0,0],[0,0,0,3456,0,0,0,0,0,0,0,0],[0,3456,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,3456,0,0,0,0,0,0],[0,0,0,0,0,0,3456,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,3395,61,0],[0,0,0,0,0,0,0,3456,0,0,0,0],[0,0,0,0,0,0,0,0,3456,0,0,0],[0,0,0,0,0,0,0,0,0,61,3395,0],[0,0,0,0,0,0,0,0,0,0,0,3456]],"p36":[[1,5,3456]],"p45":[[3,2,3456]]},{"n":18954,"seeds":[[18351,603,0,0,0,0,0,0,0,0,0,0],[603,18351,0,0,0,0,0,0,0,0,0,0],[0,0,0,18794,160,0,0,0,0,0,0,0],[0,0,0,160,18794,0,0,0,0,0,0,0],[0,0,18954,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,18954,0,0,0,0,0],[0,0,0,0,0,0,0,18954,0,0,0,0],[0,0,0,0,0,0,0,0,18954,0,0,0],[0,0,0,0,0,18954,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,14168,4786,0],[0,0,0,0,0,0,0,0,0,4786,14168,0],[0,0,0,0,0,0,0,0,0,0,0,18954]],"p36":[[4,8,18954]],"p45":[[2,3,18794],[3,2,160]]},{"n":6867,"seeds":[[6867,0,0,0,0,0,0,0,0,0,0,0],[0,0,6867,0,0,0,0,0,0,0,0,0],[0,0,0,0,6867,0,0,0,0,0,0,0],[0,0,0,6867,0,0,0,0,0,0,0,0],[0,6867,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,6867,0,0,0,0,0],[0,0,0,0,0,0,0,6867,0,0,0,0],[0,0,0,0,0,0,0,0,6867,0,0,0],[0,0,0,0,0,6867,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,5152,1715,0],[0,0,0,0,0,0,0,0,0,1715,5152,0],[0,0,0,0,0,0,0,0,0,0,0,6867]],"p36":[[1,8,6867]],"p45":[[3,2,6867]]},{"n":39690,"seeds":[[38448,1242,0,0,0,0,0,0,0,0,0,0],[1242,38448,0,0,0,0,0,0,0,0,0,0],[0,0,0,39380,310,0,0,0,0,0,0,0],[0,0,0,310,39380,0,0,0,0,0,0,0],[0,0,39690,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,39690,0,0,0,0,0],[0,0,0,0,0,0,0,39690,0,0,0,0],[0,0,0,0,0,0,0,0,36067,3272,351,0],[0,0,0,0,0,39690,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,3072,26582,10036,0],[0,0,0,0,0,0,0,0,551,9836,29303,0],[0,0,0,0,0,0,0,0,0,0,0,39690]],"p36":[[4,8,39690]],"p45":[[2,3,39380],[3,2,310]]},{"n":14202,"seeds":[[14202,0,0,0,0,0,0,0,0,0,0,0],[0,0,14202,0,0,0,0,0,0,0,0,0],[0,0,0,0,14202,0,0,0,0,0,0,0],[0,0,0,14202,0,0,0,0,0,0,0,0],[0,14202,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,14202,0,0,0,0,0],[0,0,0,0,0,0,0,14202,0,0,0,0],[0,0,0,0,0,0,0,0,12897,1161,144,0],[0,0,0,0,0,14202,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1093,9492,3617,0],[0,0,0,0,0,0,0,0,212,3549,10441,0],[0,0,0,0,0,0,0,0,0,0,0,14202]],"p36":[[1,8,14202]],"p45":[[3,2,14202]]}],"hist":{"weeks":[1,2,3,4,5,6,7,8,9,10,11,12,13],"po":[[58.6,41.1,61.3,65.0,41.5,63.7,41.3,37.7,57.4,34.1,59.0,39.3],[63.5,51.3,51.6,52.7,56.9,55.1,54.7,33.3,44.4,42.4,66.7,27.4],[75.1,65.2,63.5,59.2,72.8,65.2,43.4,21.4,31.7,27.8,59.1,15.6],[64.5,76.3,76.6,66.8,63.4,57.3,50.4,9.9,34.6,40.9,52.2,7.1],[78.8,68.1,85.2,75.9,78.1,44.9,35.1,16.1,48.2,29.1,37.1,3.4],[89.5,78.5,77.0,83.7,86.9,59.3,22.1,24.4,31.1,19.4,26.9,1.3],[96.3,91.6,88.4,91.7,95.0,42.3,33.0,13.8,20.6,13.1,14.1,0.2],[99.3,95.9,95.2,86.1,91.9,50.1,44.7,20.0,6.8,5.6,4.4,0.0],[99.9,88.0,93.8,92.1,95.7,68.3,49.0,4.3,8.1,0.5,0.4,0.0],[100.0,96.8,88.9,99.3,93.2,54.3,36.6,9.0,20.7,0.0,1.1,0.0],[100.0,99.9,97.9,99.0,99.4,35.5,60.3,1.5,6.2,0.1,0.0,0.0],[100.0,100.0,100.0,100.0,100.0,11.0,83.9,0.0,5.1,0.0,0.0,0.0],[100.0,100.0,100.0,100.0,100.0,8.5,56.4,0.0,35.1,0.0,0.0,0.0]],"bye":[[21.4,11.1,23.3,26.4,11.1,25.4,11.1,9.4,20.6,7.9,22.1,10.2],[25.4,16.4,16.6,17.3,20.3,18.9,18.5,7.7,12.8,11.7,28.7,5.6],[34.1,24.0,22.3,19.7,31.1,24.1,10.1,3.0,5.9,4.8,19.0,1.9],[22.6,34.6,34.7,24.7,20.9,17.3,13.4,0.8,7.1,9.2,14.2,0.5],[33.9,22.2,44.0,31.0,32.0,9.0,5.5,1.5,10.7,3.9,6.2,0.1],[46.3,28.0,25.6,36.2,39.8,13.4,1.8,2.5,3.0,1.3,2.2,0.0],[51.2,34.9,27.9,37.0,43.7,2.8,1.5,0.3,0.5,0.1,0.1,0.0],[67.8,41.5,37.8,20.3,27.3,3.0,1.9,0.4,0.0,0.0,0.0,0.0],[81.1,18.4,25.6,30.3,36.4,5.8,2.3,0.0,0.0,0.0,0.0,0.0],[94.7,31.8,7.2,51.7,13.1,1.2,0.3,0.0,0.0,0.0,0.0,0.0],[98.0,44.2,11.3,26.1,20.1,0.0,0.2,0.0,0.0,0.0,0.0,0.0],[100.0,56.3,13.1,5.2,25.4,0.0,0.1,0.0,0.0,0.0,0.0,0.0],[100.0,79.8,0.0,0.0,20.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"keys":["VBB","SM","TH","DD","UD","BF","PH","DZ","BRY","TR","SHOE","DYC"]},"wkw":{"VBB":0,"SM":1,"TH":0,"DD":0,"UD":1,"BF":1,"PH":0,"DZ":0,"BRY":1,"TR":1,"SHOE":0,"DYC":1},"wkp":{"VBB":107.06,"SM":88.02,"TH":71.8,"DD":117.12,"UD":114.98,"BF":131.56,"PH":86.12,"DZ":88.18,"BRY":80.12,"TR":80.7,"SHOE":69.74,"DYC":115.3},"week":13};
+const T=D.teams,G=D.games,C=D.combos,ix={};T.forEach((t,i)=>ix[t.k]=i);
+let mode='po',picks=G.map(()=>null),me=ix['TH'];
+const none=G.map(()=>null);
+const fmt=p=>p>=99.5?'>99%':p>0&&p<0.5?'<1%':Math.round(p)+'%';
+const $=id=>document.getElementById(id);
+function agg(cons){
+  const r={n:0,seeds:T.map(()=>new Array(12).fill(0)),p36:new Map(),p45:new Map()};
+  for(let c=0;c<64;c++){
+    let ok=true;
+    for(let j=0;j<6;j++){if(cons[j]===null)continue;const away=((c>>j)&1)===1;if((cons[j]===0)!==away){ok=false;break}}
+    if(!ok)continue;const x=C[c];r.n+=x.n;
+    for(let i=0;i<12;i++)for(let s=0;s<12;s++)r.seeds[i][s]+=x.seeds[i][s];
+    for(const [k,m] of [['p36',r.p36],['p45',r.p45]])for(const [a,b,v] of x[k]){const key=a+'-'+b;m.set(key,(m.get(key)||0)+v)}
+  }
+  return r;
+}
+const cache=new Map();
+const A=cons=>{const k=cons.join(',');if(!cache.has(k))cache.set(k,agg(cons));return cache.get(k)};
+const odds=(r,key,i)=>{if(!r.n)return 0;const s=r.seeds[i];const top=key==='po'?6:key==='bye'?2:1;let v=0;for(let q=0;q<top;q++)v+=s[q];return 100*v/r.n};
+function sideOdds(j,side,key,base){
+  const t=ix[side===0?G[j].a:G[j].h];const w=base.slice();w[j]=side;const l=base.slice();l[j]=1-side;
+  return {t,win:odds(A(w),key,t),lose:odds(A(l),key,t)};
+}
+const winp=G.map((g,j)=>{const w=none.slice();w[j]=0;return 100*A(w).n/A(none).n});
+const order={};
+['po','bye'].forEach(k=>{order[k]=G.map((g,j)=>{const a=sideOdds(j,0,k,none),h=sideOdds(j,1,k,none);return{j,s:(a.win-a.lose)+(h.win-h.lose)}}).sort((x,y)=>y.s-x.s)});
+const seeded=T.map((t,i)=>({t,i})).sort((a,b)=>b.t.w-a.t.w||b.t.pf-a.t.pf);
+
+function card(j,rank){
+  const g=G[j],others=picks.slice();others[j]=null;
+  const sides=[0,1].map(s=>sideOdds(j,s,mode,others));
+  const total=sides.reduce((a,o)=>a+(o.win-o.lose),0);
+  const el=document.createElement('article');el.className='game';
+  const pa=winp[j],na=T[ix[g.a]].name,nh=T[ix[g.h]].name,pra=D.proj[g.a],prh=D.proj[g.h];
+  el.innerHTML=`<div class="gtitle"><div class="mu"><span class="rank">#${rank}</span>${na}<span class="vs">vs.</span>${nh}</div>
+    <div class="stake">Combined swing <b>${total.toFixed(0)} pts</b></div></div>${(()=>{const p=PV[g.a+'@'+g.h];return p?`<div class="prev"><h4>${p.h}</h4><p>${p.p}</p></div>`:''})()}`;
+  const body=document.createElement('div');body.className='gbody';
+  body.innerHTML=`<div class="wp" role="img" aria-label="Win chance: ${na} ${Math.round(pa)}%, ${nh} ${Math.round(100-pa)}%"><span class="a" style="width:${pa}%">${Math.round(pa)}%</span><span class="h">${Math.round(100-pa)}%</span></div>
+    <div class="wplab"><span>Win chance · simulation</span><span>ESPN proj ${pra.pts.toFixed(1)} – ${prh.pts.toFixed(1)}</span></div>`;
+  sides.forEach((o,s)=>{
+    const t=T[o.t],b=document.createElement('button');b.className='team';b.id=`pick-${j}-${s}`;
+    const picked=picks[j]===s;b.setAttribute('aria-pressed',picked);
+    if(picks[j]!==null&&!picked)b.classList.add('lost');
+    const lo=Math.min(o.win,o.lose),hi=Math.max(o.win,o.lose);
+    b.innerHTML=`<span class="tname">${t.name}<small>${t.team} · ${t.w}-${t.l} · ${s===0?'Away':'Home'} · ${Math.round(s===0?pa:100-pa)}% to win${picked?' · Picked':''}</small></span>
+      <span class="swing">${(o.win-o.lose).toFixed(0)}<small>pt swing</small></span>
+      <span class="range" aria-hidden="true"><i style="left:${lo}%;width:${Math.max(hi-lo,0.8)}%"></i></span>
+      <span class="nums"><span>If they lose <span class="l">${fmt(o.lose)}</span></span><span>If they win <span class="w">${fmt(o.win)}</span></span></span>`;
+    b.setAttribute('aria-label',`${picked?'Clear pick: ':'Pick '}${t.name} to win. ${mode==='po'?'Playoff':'Bye'} odds ${fmt(o.win)} with a win, ${fmt(o.lose)} with a loss.`);
+    b.onclick=()=>{picks[j]=picked?null:s;render()};
+    body.appendChild(b);
+  });
+  const pj=document.createElement('div');pj.className='proj';
+  if(pra.top&&prh.top){pj.innerHTML=`<span>Top projected</span><span><b>${pra.top[0]}</b> ${pra.top[2].toFixed(1)} · <b>${prh.top[0]}</b> ${prh.top[2].toFixed(1)}</span>`;body.appendChild(pj);}el.appendChild(body);
+  return el;
+}
+let rootPicks=[];
+
+const P={"title":[8.3,0.15,0.06,0.0,91.49,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"med":[1660.9,1596.7,1586.2,1467.4,1723.5,1522.1,1506.7,1422.4,1257.0,1413.1,1364.4,1335.5],"p10":[1619.6,1555.6,1545.2,1426.3,1682.4,1481.0,1465.6,1381.4,1215.8,1372.1,1323.4,1294.4],"p90":[1702.1,1637.8,1627.2,1508.5,1764.6,1563.2,1547.8,1463.3,1298.1,1454.2,1405.6,1376.6],"q25":[94.8,93.4,93.2,90.7,96.1,91.8,91.5,89.8,86.4,89.6,88.6,88.0],"q75":[125.1,123.7,123.4,121.0,126.4,122.1,121.9,120.0,116.7,119.8,118.8,118.2],"cond":[[19.27,-0.26,-0.14,-0.1,-19.23,0.23,0.0,-0.17,-0.08,-0.24,-0.03,-0.1],[-0.17,0.55,-0.01,-0.01,-0.48,0.03,-0.02,-0.0,0.02,-0.02,0.0,0.02],[-0.05,0.01,0.22,-0.01,-0.18,0.0,0.01,0.0,-0.02,-0.0,0.01,0.01],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[-19.05,-0.29,-0.07,0.12,19.89,-0.26,0.01,0.17,0.08,0.26,0.02,0.07],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]]};
+const pf1=p=>p>=99.5?'>99%':p>=1?Math.round(p)+'%':p>=0.05?p.toFixed(1)+'%':'<0.1%';
+function renderPoints(){
+  const lead=Math.max(...T.map(t=>t.pf));
+  const lo=Math.floor(Math.min(...P.p10)/100)*100,hi=Math.ceil(Math.max(...P.p90)/100)*100,X=v=>(v-lo)/(hi-lo)*100;
+  const rows=$('ptsrows');rows.innerHTML='';
+  T.map((t,i)=>({t,i})).sort((a,b)=>b.t.pf-a.t.pf).forEach((o,n)=>{
+    const i=o.i,tr=document.createElement('tr');if(n===0)tr.className='lead';if(i===me)tr.classList.add('me');
+    tr.innerHTML=`<td>${n+1}</td><td>${o.t.name}<div class="rbar sm"><i style="left:${X(P.p10[i])}%;width:${X(P.p90[i])-X(P.p10[i])}%"></i><b style="left:calc(${X(P.med[i])}% - 1px)"></b></div></td><td>${o.t.pf.toFixed(1)}</td><td class="hm">${n?'−'+(lead-o.t.pf).toFixed(1):'—'}</td><td>${Math.round(P.med[i])}</td>
+      <td class="rg hm"><div class="rbar" title="80% of simulations finish between ${Math.round(P.p10[i])} and ${Math.round(P.p90[i])}"><i style="left:${X(P.p10[i])}%;width:${X(P.p90[i])-X(P.p10[i])}%"></i><b style="left:calc(${X(P.med[i])}% - 1px)"></b></div></td>
+      <td>${P.title[i]===0?'—':pf1(P.title[i])}</td>`;
+    rows.appendChild(tr);
+  });
+  $('ptsnote').textContent=`Range bars show where 80% of simulations finish (${lo}–${hi} scale); the dark tick is the median. A dash means the team never finished first in 400,000 simulations.`;
+  const box=$('ptsroot'),t=P.title[me],nm=T[me].name;
+  if(t<0.05){box.innerHTML=`<h3>Points race</h3><p>${nm} is out of the points race (finished first in under 0.1% of simulations), so no game this week matters for it.</p>`;return}
+  const r=P.cond[me].map((v,i)=>({i,v})).filter(o=>o.i!==me&&Math.abs(o.v)>=0.3).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+  const own=P.cond[me][me];
+  let h=`<h3>Points race <span class="hint">· ${pf1(t)} chance at most points</span></h3>`;
+  h+=`<div class="root own"><span class="g">Your own score</span><span class="for">Score high (${Math.round(P.q75[me])}+)</span><span class="v"><b>+${own.toFixed(1)}</b>most pts</span><span></span></div>`;
+  r.forEach(o=>{h+=`<div class="root"><span class="g">${T[o.i].name} · this week</span><span class="for">Root for ${T[o.i].name} to score ${o.v<0?'low (under '+Math.round(P.q25[o.i])+')':'high'}</span><span class="v"><b>+${Math.abs(o.v).toFixed(1)}</b>most pts</span><span></span></div>`});
+  h+=`<p>Points are the change in your most-points odds between a high week (top quarter of their likely scores) and a low week (bottom quarter).</p>`;
+  box.innerHTML=h;
+}
+function renderRoots(){
+  const box=$('roots');box.innerHTML='';rootPicks=G.map(()=>null);
+  const elim=!!SPOIL[T[me].k];$('apply').hidden=elim;$('ptsroot').hidden=elim;if(elim){renderSpoil();return}
+  const rows=G.map((g,j)=>{
+    const others=picks.slice();others[j]=null;
+    const ifA=others.slice();ifA[j]=0;const ifH=others.slice();ifH[j]=1;
+    const rA=A(ifA),rH=A(ifH);
+    const dpo=odds(rA,'po',me)-odds(rH,'po',me),dby=odds(rA,'bye',me)-odds(rH,'bye',me);
+    const own=ix[g.a]===me||ix[g.h]===me;
+    const side=Math.abs(dpo)+Math.abs(dby)<0.5?null:(dpo+dby>0?0:1);
+    rootPicks[j]=own?(ix[g.a]===me?0:1):side;
+    const fav=side===null?0:side, rW=fav===0?rA:rH, rL=fav===0?rH:rA;
+    const oth=T.map((t,k)=>({k,po:odds(rW,'po',k)-odds(rL,'po',k),by:odds(rW,'bye',k)-odds(rL,'bye',k)})).filter(o=>o.k!==me&&o.k!==ix[g.a]&&o.k!==ix[g.h]).map(o=>({...o,m:Math.max(Math.abs(o.po),Math.abs(o.by))})).filter(o=>o.m>=0.5).sort((a,b)=>b.m-a.m).slice(0,3);
+    return {j,g,own,side,fav,oth,mpo:Math.abs(dpo),mby:Math.abs(dby),po:Math.abs(dpo),by:Math.abs(dby),tot:Math.abs(dpo)+Math.abs(dby)};
+  }).sort((a,b)=>b.own-a.own||b.tot-a.tot);
+  rows.forEach(r=>{
+    const d=document.createElement('div');d.className='root'+(r.own?' own':'')+(r.side===null&&!r.own?' meh':'');
+    const pick=r.own?'Win your own game':r.side===null?'Barely moves your odds':'Root for '+T[ix[r.side===0?r.g.a:r.g.h]].name;
+    const wn=T[ix[r.fav===0?r.g.a:r.g.h]].name, sg=v=>`<span class="${v>0?'up':'dn'}">${v>0?'+':'−'}${Math.abs(v)<1?Math.abs(v).toFixed(1):Math.round(Math.abs(v))}</span>`;
+    const eff=o=>{const p=Math.abs(o.po)>=0.5?`${sg(o.po)} playoffs`:'',b=Math.abs(o.by)>=0.5?`${sg(o.by)} bye`:'';return `<b>${T[o.k].name}</b> ${[p,b].filter(Boolean).join(', ')}`};
+    const rip=r.own?'':(r.oth.length?`A ${wn} win: ${r.oth.map(eff).join(' · ')}`:`A ${wn} win barely moves anyone else's odds either.`);
+    d.innerHTML=`<span class="g">${T[ix[r.g.a]].name} at ${T[ix[r.g.h]].name}${picks[r.j]!==null?' · picked':''}</span>
+      <span class="for">${pick}</span>
+      <span class="v"><b>+${r.po.toFixed(0)}</b>playoffs</span>
+      <span class="v"><b>+${r.by.toFixed(0)}</b>bye</span>${rip?`<span class="rip">${rip}</span>`:''}`;
+    box.appendChild(d);
+  });
+}
+/* ---- odds over time ---- */
+const PV={"DD@SM": {"h": "The Bye Game", "p": "A <b>Josh</b> win clinches the No. 2 seed and the last bye. A <b>Hannah</b> win gives the bye to <b>Derrick</b> if he beats <b>Ed</b>. <b>Hannah</b> is No. 4 or 5 with a win and No. 5 or 6 with a loss. Their only meeting was Week 11, a <b>Josh</b> win, 117.96\u2013103.96."}, "DYC@DZ": {"h": "For Pride", "p": "Both are eliminated. <b>Castano</b> goes for two in a row after snapping his 13-game skid. <b>Dawson</b> leads the series 5-3 and won in Week 8, 117.26\u201378.28."}, "BRY@TR": {"h": "Bryan's Half of the Deal", "p": "<b>Bryan</b> needs this one and a <b>Brett</b> win over <b>Wayne</b>. A loss eliminates him, and a <b>Lewis</b> win opens the door for <b>Brett</b>. <b>Lewis</b> leads the series 6-3 and won in Week 11, 125.66\u2013107.10."}, "SHOE@TH": {"h": "Lock Up No. 4", "p": "A <b>John</b> win clinches a playoff spot and the No. 4 seed. A loss leaves him No. 4 or 5, with a small chance <b>Wayne</b> passes him on points. <b>Kyle</b> leads the series 2-1, but <b>John</b> won in Week 4, 144.78\u2013132.42."}, "BF@PH": {"h": "Win and In", "p": "<b>Wayne</b> is in with a win and out with a loss. A <b>Brett</b> win puts him in if <b>Lewis</b> beats <b>Bryan</b>. <b>Wayne</b> leads the series 5-4 and won in Week 2, 127.56\u2013103.12."}, "UD@VBB": {"h": "The Points Title", "p": "An <b>Ed</b> win clinches the No. 1 seed. A <b>Derrick</b> win gets him the bye if <b>Hannah</b> beats <b>Josh</b>. <b>Derrick</b> leads <b>Ed</b> by 67.94 for the $100 points title and needs 82.99 to break the season points record. <b>Derrick</b> leads the series 5-4, but <b>Ed</b> won in Week 8, 147.50\u2013140.56."}};
+const H=D.hist, hk=H.keys.map(k=>ix[k]);
+const slots=['--s1','--s2','--s3','--s4'];
+let hl=new Map([[ix['TH'],'--s1']]);
+function series(i,key){
+  const arr=H[key], col=hk.indexOf(i);
+  const pts=arr.map((row,w)=>({x:H.weeks[w],y:row[col]}));
+  pts[pts.length-1].y=odds(A(none),key,i);   // match current odds exactly
+  return pts;
+}
+function renderChips(){
+  const box=$('chips');box.innerHTML='';
+  seeded.forEach(o=>{
+    const b=document.createElement('button');b.className='chip2';b.id='chip-'+o.t.k;
+    const on=hl.has(o.i);b.setAttribute('aria-pressed',on);
+    b.innerHTML=`<span class="dot" style="${on?`background:var(${hl.get(o.i)})`:''}"></span>${o.t.name}`;
+    b.onclick=()=>{
+      if(hl.has(o.i))hl.delete(o.i);
+      else{if(hl.size>=4){return}const used=new Set(hl.values());hl.set(o.i,slots.find(s=>!used.has(s)))}
+      renderChips();renderChart();
+    };
+    box.appendChild(b);
+  });
+}
+function renderChart(){
+  const box=$('chartbox'),svg=$('chart'),W=Math.max(box.clientWidth-8,300),Hh=Math.round(Math.min(Math.max(W*0.5,240),380));
+  const m={l:40,r:16,t:14,b:30},pw=W-m.l-m.r,ph=Hh-m.t-m.b;
+  const n=picks.filter(p=>p!==null).length, LW=D.week, xmax=n?LW+1:LW;
+  const X=w=>m.l+(w-1)/(xmax-1)*pw, Y=v=>m.t+(1-v/100)*ph;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg">`;
+  let g='';
+  for(const v of [0,25,50,75,100]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)" stroke-width="1"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`}
+  for(let w=1;w<=xmax;w++)g+=`<text x="${X(w)}" y="${Hh-10}" text-anchor="middle">${w===LW+1?'Wk '+w+'*':(xmax>9&&w%2===0&&w!==LW?'':'Wk '+w)}</text>`;
+  const path=pts=>pts.map((p,k)=>(k?'L':'M')+X(p.x).toFixed(1)+' '+Y(p.y).toFixed(1)).join(' ');
+  const r9=A(picks);
+  T.forEach((t,i)=>{if(!hl.has(i))g+=`<path d="${path(series(i,mode))}" fill="none" style="stroke:var(--faint)" stroke-width="1.5"/>`});
+  [...hl.entries()].forEach(([i,c])=>{
+    const pts=series(i,mode),last=pts[pts.length-1];
+    g+=`<path d="${path(pts)}" fill="none" style="stroke:var(${c})" stroke-width="2.5" stroke-linejoin="round"/>`;
+    if(n){const y9=odds(r9,mode,i);g+=`<path d="M${X(LW)} ${Y(last.y)} L${X(LW+1)} ${Y(y9)}" fill="none" style="stroke:var(${c})" stroke-width="2.5" stroke-dasharray="5 4"/><circle cx="${X(LW+1)}" cy="${Y(y9)}" r="4.5" style="fill:var(${c});stroke:var(--card)" stroke-width="2"/>`}
+    g+=`<circle cx="${X(LW)}" cy="${Y(last.y)}" r="4.5" style="fill:var(${c});stroke:var(--card)" stroke-width="2"/>`;
+  });
+  g+=`<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t+ph}" style="stroke:var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('aria-label',`Line chart of ${mode==='po'?'playoff':'bye'} odds by week`);
+  svg.innerHTML=g;
+  const tip=$('tip');
+  svg.onpointermove=e=>{
+    const rect=svg.getBoundingClientRect(),px=(e.clientX-rect.left)*W/rect.width;
+    const w=Math.min(xmax,Math.max(1,Math.round((px-m.l)/pw*(xmax-1)+1)));
+    const xh=svg.querySelector('#xh');xh.setAttribute('x1',X(w));xh.setAttribute('x2',X(w));xh.setAttribute('visibility','visible');
+    const list=(hl.size?[...hl.keys()]:seeded.slice(0,4).map(o=>o.i)).map(i=>({i,v:w===LW+1?odds(r9,mode,i):series(i,mode)[w-1].y})).sort((a,b)=>b.v-a.v);
+    tip.innerHTML=`<b>${w===LW+1?'Week '+w+' with your picks':'After week '+w}</b>`+list.map(o=>`<div><span>${T[o.i].name}</span><span>${fmt(o.v)}</span></div>`).join('');
+    tip.hidden=false;const bx=box.getBoundingClientRect(),tx=X(w)*rect.width/W;
+    tip.style.left=Math.min(Math.max(tx+12,4),bx.width-tip.offsetWidth-4)+'px';tip.style.top='14px';
+  };
+  svg.onpointerdown=svg.onpointermove;
+  svg.onpointerleave=()=>{tip.hidden=true;const xh=svg.querySelector('#xh');if(xh)xh.setAttribute('visibility','hidden')};
+}
+function render(){
+  const gs=$('games');gs.innerHTML='';
+  order[mode].forEach((o,r)=>gs.appendChild(card(o.j,r+1)));
+  document.querySelectorAll('.m-po').forEach(b=>b.setAttribute('aria-pressed',mode==='po'));
+  document.querySelectorAll('.m-bye').forEach(b=>b.setAttribute('aria-pressed',mode==='bye'));
+  const n=picks.filter(p=>p!==null).length;
+  const nAll=n+SP.slice(1).reduce((a,wk)=>a+wk.filter(x=>x!==null).length,0);$('pickpill').hidden=!nAll;$('pickcount').textContent=`${nAll} pick${nAll>1?'s':''}`;
+  $('hint').textContent=(mode==='po'?'Showing playoff odds (top 6).':'Showing first-round bye odds (top 2).')+' Tap a picked team again to clear it. Your picks carry over to every tab.';
+  $('tablehint').textContent=n?`${n} winner${n>1?'s':''} picked. Arrows show the change from the no-picks odds.`:'No winners picked. These are the odds after Week 13.';
+  const r=A(picks),base=A(none);
+  const rows=$('rows');rows.innerHTML='';
+  seeded.forEach((o,s)=>{
+    const tr=document.createElement('tr');if(s===1||s===5)tr.className='cut';if(o.i===me)tr.classList.add('me');
+    const cell=k=>{const v=odds(r,k,o.i),d=v-odds(base,k,o.i);return fmt(v)+(n&&Math.abs(d)>=0.5?`<span class="d ${d>0?'up':'down'}">${d>0?'▲':'▼'}${Math.abs(d).toFixed(0)}</span>`:'')};
+    tr.innerHTML=`<td>${s+1}</td><td>${o.t.name}</td><td>${o.t.w}-${o.t.l}</td><td class="hm">${o.t.pf.toFixed(1)}</td><td>${cell('po')}</td><td>${cell('bye')}</td><td>${cell('s1')}</td>`;
+    rows.appendChild(tr);
+  });
+  const sr=$('seedrows');sr.innerHTML='';
+  seeded.forEach(o=>{
+    const tr=document.createElement('tr');if(o.i===me)tr.className='me';
+    let h=`<td>${o.t.name}</td>`;
+    for(let s=0;s<12;s++){const p=100*r.seeds[o.i][s]/r.n;const a=Math.min(p*1.6,100);
+      h+=`<td class="s${s===5?' cut6':''}" style="background:color-mix(in srgb,var(--accent) ${a}%,transparent);${a>55?'color:var(--accent-ink);':''}" title="${o.t.name}: ${p.toFixed(1)}% to finish ${s+1}">${p>=0.5?Math.round(p):p>0?'·':''}</td>`}
+    tr.innerHTML=h;sr.appendChild(tr);
+  });
+  const bk=$('bracket');bk.innerHTML='';
+  const top=s=>T.map((t,i)=>({i,p:100*r.seeds[i][s]/r.n})).sort((a,b)=>b.p-a.p).slice(0,3);
+  const slot=(title,sub,opts)=>{const d=document.createElement('div');d.className='slot';d.innerHTML=`<h3>${title}<small>${sub}</small></h3>`+opts.map(o=>`<div class="opt"><span>${o[0]}</span><span>${o[1]}</span></div>`).join('');bk.appendChild(d)};
+  slot('No. 1 seed','bye',top(0).map(o=>[T[o.i].name,fmt(o.p)]));
+  slot('No. 2 seed','bye',top(1).map(o=>[T[o.i].name,fmt(o.p)]));
+  for(const [k,title] of [['p36','3 vs 6'],['p45','4 vs 5']]){
+    const list=[...r[k].entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([key,v])=>{const [a,b]=key.split('-').map(Number);return[`${T[a].name} vs ${T[b].name}`,fmt(100*v/r.n)]});
+    slot(title,'first round',list);
+  }
+  renderRoots();renderPoints();
+  if(window.__scReady){renderScenarioWeek();scheduleScenario()}
+  if(!$('v-trend').hidden)renderChart();
+}
+
+function renderStandings(){
+  const tot=A(none),rows=$('strows');rows.innerHTML='';
+  const h=D.hist,po7=h.po[h.po.length-2],by7=h.bye[h.bye.length-2],ap={};D.luck.forEach(l=>ap[l.k]=l);
+  const prev=[...T.keys()].sort((a,b)=>{const wa=T[a].w-(D.wkw[T[a].k]||0),wb=T[b].w-(D.wkw[T[b].k]||0);return wb-wa||(T[b].pf-D.wkp[T[b].k])-(T[a].pf-D.wkp[T[a].k])});
+  const pfr=[...T.keys()].sort((a,b)=>T[b].pf-T[a].pf);
+  seeded.forEach((o,s)=>{
+    const i=o.i,t=o.t,c=h.keys.indexOf(t.k),p=odds(tot,'po',i),b=odds(tot,'bye',i),dp=p-po7[c],db=b-by7[c],mv=prev.indexOf(i)-s;
+    const ch=d=>Math.abs(d)>=0.5?`<span class="d ${d>0?'up':'down'}">${d>0?'▲':'▼'}${Math.abs(d).toFixed(0)}</span>`:'';
+    const tr=document.createElement('tr');if(s===5)tr.className='cut';
+    tr.innerHTML=`<td>${s+1}${mv?`<span class="d ${mv>0?'up':'down'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><b>${t.name}</b>${STATUS[t.k]?`<span class="bdg sm ${STATUS[t.k][1]}">${STATUS[t.k][0]}</span>`:''}<small class="tm">${t.team}</small></td><td>${t.w}-${t.l}</td><td class="hm">${t.pf.toFixed(2)} <small>#${pfr.indexOf(i)+1}</small></td><td class="hm">${D.wkp[t.k].toFixed(2)}</td><td>${fmt(p)}${ch(dp)}</td><td>${fmt(b)}${ch(db)}</td><td class="hm">${ap[t.k].apw}-${ap[t.k].apl}</td>`;
+    rows.appendChild(tr);
+  });
+}
+const STATUS={VBB:["Bye clinched","good"],SM:["Clinched","good"],UD:["Clinched","good"],PH:["Win and in","warn"],BF:["Needs help","warn"],BRY:["Needs help","warn"],DZ:["Eliminated","bad"],TR:["Eliminated","bad"],SHOE:["Eliminated","bad"],DYC:["Eliminated","bad"]};
+const SPOIL={};
+/* ---- Eliminated teams: storyline instead of rooting list ---- */
+function renderSpoil(){
+  const S=SPOIL[T[me].k],t=T[me],nm=t.name,pct=x=>x>=99.95?'>99.9%':x<0.05&&x>0?'<0.1%':x.toFixed(1)+'%';
+  const nmOf=k=>T[ix[k]].name,recOf=k=>`${T[ix[k]].w}-${T[ix[k]].l}`;
+  const d=S.dist,first=100-d[0],le1=d[0]+d[1],best=S.games.slice().sort((a,b)=>b.p-a.p)[0];
+  const swing=g=>Math.max(g.oppPO[1]-g.oppPO[0],g.oppBy[1]-g.oppBy[0]);
+  const big=S.games.slice().sort((a,b)=>swing(b)-swing(a))[0];
+  let h=`<div class="spl"><p class="spl-lead"><b>${nm}</b> is out of the playoff race, but there's still plenty riding on his last ${S.games.length} games.</p>
+  <div class="spl-cards">
+   <div class="spl-c"><em>The first win</em><b>${pct(first)}</b><p>Chance ${nm} wins at least once. Best shot: Week ${best.wk} vs ${nmOf(best.opp)} (${Math.round(best.p*100)}%).</p></div>
+   <div class="spl-c bad"><em>Avoiding history</em><b>${pct(le1)}</b><p>Chance of finishing 1-13 or worse, a new league low. No team has finished worse than 2-12. A winless 0-14: ${pct(d[0])}.</p></div>
+   <div class="spl-c"><em>Spoiler</em><b>Week 13</b><p>Ed clinches the No. 1 seed with a win. A ${nm} win keeps the door open for Josh.</p></div>
+  </div>
+  <h3 class="subhead">The spoiler schedule</h3>
+  <div class="spl-rows">${S.games.map(g=>{const dp=g.oppPO[1]-g.oppPO[0],db=g.oppBy[1]-g.oppBy[0];
+    const hurt=(dp>=0.5?`playoffs ${pct(g.oppPO[1])} → <b>${pct(g.oppPO[0])}</b>`:'')+(dp>=0.5&&db>=0.5?' · ':'')+(db>=0.5?`bye ${pct(g.oppBy[1])} → <b>${pct(g.oppBy[0])}</b>`:'');
+    const ben=g.ben.length?`Helps ${g.ben.map(([k,v])=>`${nmOf(k)} (+${v.toFixed(0)})`).join(', ')}`:'';
+    return `<div class="spl-r${g.wk===WEEK0?' now':''}"><span class="swk">Wk ${g.wk}</span><span class="who"><b>vs ${nmOf(g.opp)}</b> <small>${recOf(g.opp)}</small><small class="pw">${nm} wins ${Math.round(g.p*100)}% of the time</small></span><span class="hit">${hurt?`A ${nm} win: ${nmOf(g.opp)}'s ${hurt}`:'Little at stake for '+nmOf(g.opp)}${ben?`<small>${ben} playoff odds</small>`:''}</span></div>`}).join('')}</div>
+  <h3 class="subhead">How many wins?</h3>
+  <div class="spl-dist">${d.map((v,x)=>`<div><i style="height:${v/Math.max(...d)*100}%"></i><b>${v>=0.5?Math.round(v)+'%':'<1%'}</b><span>${S.cur+x}-${t.l+S.games.length-x}</span></div>`).join('')}</div>
+  <p class="hint">Odds from the same 400,000 simulated seasons as the rest of the Lab. “Helps” shows the teams whose playoff odds rise most when ${nm} wins that game.</p></div>`;
+  $('roots').innerHTML=h;
+}
+
+/* ---- Scenario Builder (Beta 1) ---- */
+const SIM={"keys":["VBB","SM","TH","DD","UD","BF","PH","DZ","BRY","TR","SHOE","DYC"],"mu":[101.86,116.69,99.21,96.88,124.66,103.65,108.64,100.05,102.41,75.47,96.5,114.59],"sd":22.2,"tsd":3.273,"W":[11,10,8,8,9,6,7,4,7,4,3,1],"PF":[1548.16,1467.68,1441.46,1372.84,1616.1,1439.72,1379.44,1300.72,1134.14,1284.36,1226.74,1244.52],"sched":[[[3,1],[11,7],[8,9],[10,2],[5,6],[4,0]]]};
+const NW=SIM.sched.length, WEEK0=D.week+1;
+const SP=SIM.sched.map(wk=>wk.map(()=>null)); // later weeks live here; the next week mirrors `picks`
+const getP=(w,g)=>w===0?picks[g]:SP[w][g];
+const setP=(w,g,v)=>{if(w===0)picks[g]=v;else SP[w][g]=v};
+let scWeek=0, scRes=null, scTimer=null;
+const Phi=x=>{const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const gameWin=(a,h)=>Phi((SIM.mu[a]-SIM.mu[h])/Math.sqrt(2*(SIM.sd*SIM.sd+SIM.tsd*SIM.tsd)));
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function runScenario(N){
+  const n=12,rnd=mulberry(20261109);let spare=null;
+  const z=()=>{if(spare!==null){const s=spare;spare=null;return s}let u=0,v=0;while(u===0)u=rnd();v=rnd();const r=Math.sqrt(-2*Math.log(u));spare=r*Math.sin(2*Math.PI*v);return r*Math.cos(2*Math.PI*v)};
+  const seeds=T.map(()=>new Array(12).fill(0)),winsT=new Array(12).fill(0),ahead=new Array(12).fill(0);
+  const path=[...Array(NW+1)].map(()=>({n:0,po:0,bye:0}));
+  const p36=new Map(),p45=new Map(),m=new Array(n),Wv=new Array(n),PFv=new Array(n),ord=[...Array(n).keys()],rank=new Array(n);
+  for(let s=0;s<N;s++){
+    for(let i=0;i<n;i++){m[i]=SIM.mu[i]+SIM.tsd*z();Wv[i]=SIM.W[i];PFv[i]=SIM.PF[i]}
+    let myW=0;
+    for(let w=0;w<NW;w++){const wk=SIM.sched[w];for(let g=0;g<wk.length;g++){
+      const a=wk[g][0],h=wk[g][1];let sa=m[a]+SIM.sd*z(),sh=m[h]+SIM.sd*z();
+      const p=getP(w,g);if(p!==null&&((sa>sh)!==(p===0))){const t=sa;sa=sh;sh=t}
+      PFv[a]+=sa;PFv[h]+=sh;const aw=sa>sh;if(aw)Wv[a]++;else Wv[h]++;
+      if((a===me&&aw)||(h===me&&!aw))myW++;
+    }}
+    ord.sort((x,y)=>Wv[y]-Wv[x]||PFv[y]-PFv[x]);
+    for(let k=0;k<n;k++)rank[ord[k]]=k;
+    for(let i=0;i<n;i++){seeds[i][rank[i]]++;winsT[i]+=Wv[i];if(rank[i]<rank[me])ahead[i]++}
+    const pr=path[myW];pr.n++;if(rank[me]<6)pr.po++;if(rank[me]<2)pr.bye++;
+    const k36=ord[2]+'-'+ord[5],k45=ord[3]+'-'+ord[4];p36.set(k36,(p36.get(k36)||0)+1);p45.set(k45,(p45.get(k45)||0)+1);
+  }
+  return {N,seeds,winsT,ahead,path,p36,p45};
+}
+/* exact (conservative) clinch / elimination from record bounds */
+function bounds(){
+  const lo=SIM.W.slice(),hi=SIM.W.slice();
+  for(let w=0;w<NW;w++)SIM.sched[w].forEach(([a,h],g)=>{const p=getP(w,g);if(p===null){hi[a]++;hi[h]++}else if(p===0){lo[a]++;hi[a]++}else{lo[h]++;hi[h]++}});
+  return {lo,hi};
+}
+function badge(i,b){
+  const others=[...Array(12).keys()].filter(j=>j!==i);
+  const catchPO=others.filter(j=>b.hi[j]>=b.lo[i]).length, passPO=others.filter(j=>b.hi[j]>b.lo[i]).length;
+  const aheadSure=others.filter(j=>b.lo[j]>b.hi[i]).length, aheadTie=others.filter(j=>b.lo[j]>=b.hi[i]).length;
+  const catchBye=others.filter(j=>b.hi[j]>=b.lo[i]).length;
+  if(catchBye<=1)return['Clinched bye','good'];
+  if(catchPO<=5)return['Clinched playoffs','good'];
+  if(passPO<=5)return['Points decide','warn'];
+  if(aheadSure>=6)return['Eliminated','bad'];
+  if(aheadTie>=6)return['Points decide','warn'];
+  return null;
+}
+function scheduleScenario(){clearTimeout(scTimer);$('scstatus').textContent='Updating…';scTimer=setTimeout(()=>{scRes=runScenario(20000);renderScenarioResults()},30)}
+function renderScenarioWeek(){
+  const tabs=$('scweeks');tabs.innerHTML='';
+  for(let w=0;w<NW;w++){const b=document.createElement('button');const cnt=SIM.sched[w].filter((_,g)=>getP(w,g)!==null).length;
+    b.className='wk';b.id='scwk-'+w;b.setAttribute('aria-pressed',w===scWeek);b.innerHTML=`Wk ${WEEK0+w}<small>${cnt}/6</small>`;b.onclick=()=>{scWeek=w;renderScenarioWeek()};tabs.appendChild(b)}
+  const list=$('scgames');list.innerHTML='';
+  SIM.sched[scWeek].forEach(([a,h],g)=>{
+    const p=getP(scWeek,g),pa=gameWin(a,h),row=document.createElement('div');row.className='scg'+((a===me||h===me)?' mine':'');
+    const btn=(i,side,pct)=>`<button class="pk" id="sc-${scWeek}-${g}-${side}" aria-pressed="${p===side}" ${p!==null&&p!==side?'data-lost="1"':''}><b>${T[i].name}</b><small>${T[i].w}-${T[i].l} · ${Math.round(pct*100)}%</small></button>`;
+    row.innerHTML=btn(a,0,pa)+'<span class="vs">at</span>'+btn(h,1,1-pa);
+    row.querySelectorAll('button').forEach((bt,side)=>bt.onclick=()=>{setP(scWeek,g,p===side?null:side);afterPick()});
+    list.appendChild(row);
+  });
+  const tot=SIM.sched.reduce((s,wk,w)=>s+wk.filter((_,g)=>getP(w,g)!==null).length,0);
+  $('sccount').textContent=`${tot} of ${SIM.sched.length*6} games picked`;
+}
+function afterPick(){render()}
+const SHORT={'Clinched bye':'Bye clinched','Clinched playoffs':'Clinched','Points decide':'Points decide','Eliminated':'Out'};
+const fmtC=(p,bd,kind)=>(bd&&bd[1]==='good'&&(kind==='po'||bd[0]==='Clinched bye')&&p>=99.995)?'100%':fmt(p);
+function renderScenarioResults(){
+  const r=scRes;if(!r)return;const N=r.N,i=me,t=T[i],b=bounds();
+  $('scstatus').textContent=`Based on ${N.toLocaleString()} simulated seasons`;
+  const po=r.seeds[i].slice(0,6).reduce((a,c)=>a+c,0)/N*100,by=(r.seeds[i][0]+r.seeds[i][1])/N*100,s1=r.seeds[i][0]/N*100,bd=badge(i,b);
+  const mx=Math.max(...r.seeds[i]);
+  $('scme').innerHTML=`<div class="scme-h"><h3>${t.name}<small>${t.team} · ${t.w}-${t.l} now · projected ${(r.winsT[i]/N).toFixed(1)} wins</small></h3>${bd?`<span class="bdg ${bd[1]}">${bd[0]}</span>`:''}</div>
+    <div class="scnums"><div><b>${fmtC(po,bd,'po')}</b><span>Playoffs</span></div><div><b>${fmtC(by,bd,'bye')}</b><span>Bye</span></div><div><b>${fmt(s1)}</b><span>No. 1 seed</span></div></div>
+    <div class="seedbars" aria-label="Chance of each seed">${r.seeds[i].map((c,s)=>`<div class="sb${s===5?' cut':''}"><i style="height:${mx?c/mx*100:0}%"></i><span>${s+1}</span><em>${c/N>=0.005?Math.round(c/N*100):''}</em></div>`).join('')}</div>`;
+  const own=SIM.sched.reduce((s,wk)=>s+wk.filter(([a,h])=>a===i||h===i).length,0);
+  $('scpath').innerHTML=r.path.map((p,k)=>p.n?`<tr><td>${k} of ${own}<small> → ${t.w+k}-${t.l+own-k}</small></td><td>${fmt(p.n/N*100)}</td><td>${fmt(p.po/p.n*100)}</td><td>${fmt(p.bye/p.n*100)}</td></tr>`:'').join('');
+  const rows=T.map((tt,j)=>({j,avg:r.seeds[j].reduce((a,c,s)=>a+c*s,0)/N})).sort((x,y)=>x.avg-y.avg);
+  $('scrows').innerHTML=rows.map((o,k)=>{const j=o.j,bb=badge(j,b),p=r.seeds[j].slice(0,6).reduce((a,c)=>a+c,0)/N*100,bye=(r.seeds[j][0]+r.seeds[j][1])/N*100;
+    return `<tr class="${j===me?'me':''}${k===5?' cut':''}"><td>${T[j].name}${bb?`<span class="bdg sm ${bb[1]}">${SHORT[bb[0]]}</span>`:''}</td><td class="hm">${T[j].w}-${T[j].l}</td><td>${(r.winsT[j]/N).toFixed(1)}</td><td>${fmtC(p,bb,'po')}</td><td>${fmtC(bye,bb,'bye')}</td></tr>`}).join('');
+  const top=s=>T.map((tt,j)=>({j,p:r.seeds[j][s]/N*100})).sort((a,b)=>b.p-a.p).slice(0,2);
+  const pair=m=>[...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>{const [a,c]=k.split('-').map(Number);return `<div class="opt"><span>${T[a].name} vs ${T[c].name}</span><span>${fmt(v/N*100)}</span></div>`}).join('');
+  $('scbracket').innerHTML=`<div class="slot"><h3>Byes<small>seeds 1–2</small></h3>${[0,1].map(s=>top(s).map(o=>`<div class="opt"><span>No. ${s+1}: ${T[o.j].name}</span><span>${fmt(o.p)}</span></div>`).join('')).join('')}</div>
+    <div class="slot"><h3>3 vs 6<small>first round</small></h3>${pair(r.p36)}</div>
+    <div class="slot"><h3>4 vs 5<small>first round</small></h3>${pair(r.p45)}</div>`;
+}
+function fillCase(best){
+  const r=scRes||runScenario(8000),N=r.N;
+  for(let w=0;w<NW;w++)SIM.sched[w].forEach(([a,h],g)=>{
+    if(a===me)setP(w,g,best?0:1);else if(h===me)setP(w,g,best?1:0);
+    else{const ta=r.ahead[a]/N,th=r.ahead[h]/N;const awayWins=best?ta<th:ta>th;setP(w,g,awayWins?0:1)}
+  });
+  afterPick();
+}
+function initScenario(){
+  $('scbest').onclick=()=>fillCase(true);$('scworst').onclick=()=>fillCase(false);
+  $('scclearwk').onclick=()=>{SIM.sched[scWeek].forEach((_,g)=>setP(scWeek,g,null));afterPick()};
+  $('scclear').onclick=()=>{for(let w=0;w<NW;w++)SIM.sched[w].forEach((_,g)=>setP(w,g,null));afterPick()};
+  const sel=$('scteam');T.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>{const o=document.createElement('option');o.value=ix[t.k];o.textContent=t.name+' · '+t.team;sel.appendChild(o)});
+  sel.value=me;sel.onchange=()=>{me=+sel.value;try{localStorage.setItem('myteam',me)}catch(e){}$('me').value=me;render();renderScenarioWeek();scheduleScenario()};
+  renderScenarioWeek();scheduleScenario();
+}
+
+const views=['playoffs','rundown','around','stakes','standings','storylines','records','scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];const LAB=['scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'playoffs';
+  views.forEach(x=>{$('v-'+x).hidden=x!==v});
+  document.querySelectorAll('.subnav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v||(a.dataset&&a.dataset.lab&&LAB.includes(v))){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});
+  if(v==='trend')renderChart();
+  const nav=document.querySelector('.top');
+  if(nav&&window.scrollY>nav.offsetTop)window.scrollTo({top:nav.offsetTop,behavior:'auto'});
+}
+(function(){
+  const sel=$('me');T.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(t=>{const o=document.createElement('option');o.value=ix[t.k];o.textContent=t.name;sel.appendChild(o)});
+  try{const v=localStorage.getItem('myteam');if(v!==null&&T[+v]){me=+v;hl=new Map([[me,'--s1']])}}catch(e){}
+  sel.value=me;sel.onchange=()=>{me=+sel.value;try{localStorage.setItem('myteam',me)}catch(e){}const s2=$('scteam');if(s2)s2.value=me;render()};
+  const lr=$('luckrows');
+  D.luck.slice().sort((a,b)=>b.luck-a.luck).forEach((l,n)=>{
+    const t=T[ix[l.k]],w=Math.min(Math.abs(l.luck)/3*50,50);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${n+1}</td><td>${t.name}</td><td>${t.w}-${t.l}</td><td>${l.apw}-${l.apl}</td><td class="hm">${l.exp.toFixed(1)}</td><td>${l.luck>0?'+':''}${l.luck.toFixed(1)}</td>
+      <td class="hm"><span class="lbar" aria-hidden="true"><i class="${l.luck>=0?'lucky':'unlucky'}" style="${l.luck>=0?'left:50%':'right:50%'};width:${w}%"></i></span></td>`;
+    lr.appendChild(tr);
+  });
+  const sh=$('seedhead');let h='<tr><th>Team</th>';for(let s=1;s<=12;s++)h+=`<th class="s${s===6?' cut6':''}">${s}</th>`;sh.innerHTML=h+'</tr>';
+})();
+document.querySelectorAll('.m-po').forEach(b=>b.onclick=()=>{mode='po';render()});
+document.querySelectorAll('.m-bye').forEach(b=>b.onclick=()=>{mode='bye';render()});
+$('reset').onclick=()=>{picks.fill(null);SP.forEach(wk=>wk.fill(null));render()};
+$('apply').onclick=()=>{rootPicks.forEach((v,j)=>picks[j]=v);render()};
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(!$('v-trend').hidden)renderChart()});
+renderChips();render();renderStandings();initScenario();window.__scReady=true;route();
+const SW={"through":13,"games":13,"order":["Ed","Josh","Derrick","John","Hannah","Wayne","Bryan","Brett","Dawson","Lewis","Kyle","Castano"],"wins":{"Brett":6,"Bryan":7,"Castano":1,"Dawson":4,"Derrick":9,"Ed":11,"Hannah":8,"John":8,"Josh":10,"Kyle":3,"Lewis":4,"Wayne":7},"pf":{"Brett":1439.72,"Bryan":1134.1399999999999,"Castano":1244.52,"Dawson":1300.72,"Derrick":1616.1,"Ed":1548.16,"Hannah":1372.84,"John":1441.46,"Josh":1467.68,"Kyle":1226.74,"Lewis":1284.3600000000001,"Wayne":1379.44},"grid":{"Ed":{"Ed":11,"Josh":9,"Derrick":10,"John":10,"Hannah":8,"Wayne":9,"Bryan":11,"Brett":8,"Dawson":8,"Lewis":9,"Kyle":10,"Castano":8},"Josh":{"Ed":10,"Josh":10,"Derrick":7,"John":10,"Hannah":6,"Wayne":9,"Bryan":9,"Brett":6,"Dawson":10,"Lewis":9,"Kyle":8,"Castano":6},"Derrick":{"Ed":11,"Josh":10,"Derrick":9,"John":9,"Hannah":8,"Wayne":10,"Bryan":12,"Brett":8,"Dawson":11,"Lewis":9,"Kyle":10,"Castano":10},"John":{"Ed":9,"Josh":7,"Derrick":8,"John":8,"Hannah":9,"Wayne":6,"Bryan":8,"Brett":5,"Dawson":6,"Lewis":10,"Kyle":8,"Castano":6},"Hannah":{"Ed":10,"Josh":7,"Derrick":7,"John":6,"Hannah":8,"Wayne":5,"Bryan":9,"Brett":5,"Dawson":6,"Lewis":5,"Kyle":5,"Castano":5},"Wayne":{"Ed":9,"Josh":6,"Derrick":5,"John":8,"Hannah":8,"Wayne":7,"Bryan":9,"Brett":6,"Dawson":6,"Lewis":7,"Kyle":8,"Castano":4},"Bryan":{"Ed":7,"Josh":4,"Derrick":4,"John":6,"Hannah":4,"Wayne":3,"Bryan":7,"Brett":2,"Dawson":3,"Lewis":2,"Kyle":4,"Castano":2},"Brett":{"Ed":9,"Josh":7,"Derrick":7,"John":7,"Hannah":7,"Wayne":6,"Bryan":9,"Brett":6,"Dawson":7,"Lewis":5,"Kyle":6,"Castano":6},"Dawson":{"Ed":8,"Josh":6,"Derrick":5,"John":7,"Hannah":5,"Wayne":5,"Bryan":6,"Brett":5,"Dawson":4,"Lewis":6,"Kyle":6,"Castano":4},"Lewis":{"Ed":6,"Josh":5,"Derrick":4,"John":5,"Hannah":6,"Wayne":5,"Bryan":7,"Brett":4,"Dawson":5,"Lewis":4,"Kyle":4,"Castano":3},"Kyle":{"Ed":8,"Josh":3,"Derrick":5,"John":5,"Hannah":7,"Wayne":3,"Bryan":5,"Brett":2,"Dawson":4,"Lewis":5,"Kyle":3,"Castano":2},"Castano":{"Ed":8,"Josh":3,"Derrick":4,"John":5,"Hannah":3,"Wayne":5,"Bryan":6,"Brett":3,"Dawson":5,"Lewis":3,"Kyle":4,"Castano":1}},"avg":{"Ed":9.25,"Josh":8.333333333333334,"Derrick":9.75,"John":7.5,"Hannah":6.5,"Wayne":6.916666666666667,"Bryan":4.0,"Brett":6.833333333333333,"Dawson":5.583333333333333,"Lewis":4.833333333333333,"Kyle":4.333333333333333,"Castano":4.166666666666667},"luck":{"Ed":1.75,"Josh":1.666666666666666,"Derrick":-0.75,"John":0.5,"Hannah":1.5,"Wayne":0.08333333333333304,"Bryan":3.0,"Brett":-0.833333333333333,"Dawson":-1.583333333333333,"Lewis":-0.833333333333333,"Kyle":-1.333333333333333,"Castano":-3.166666666666667},"kindness":{"Ed":8.636363636363637,"Josh":6.090909090909091,"Derrick":6.0,"John":7.090909090909091,"Hannah":6.454545454545454,"Wayne":6.0,"Bryan":8.272727272727273,"Brett":4.909090909090909,"Dawson":6.454545454545454,"Lewis":6.363636363636363,"Kyle":6.636363636363637,"Castano":5.090909090909091},"pa_per_week":{"Ed":92.19692307692307,"Josh":104.26,"Derrick":106.78615384615385,"John":103.96615384615384,"Hannah":102.68461538461537,"Wayne":107.81692307692309,"Bryan":99.11692307692307,"Brett":110.94,"Dawson":107.7476923076923,"Lewis":106.28461538461539,"Kyle":108.55076923076923,"Castano":115.48615384615384}};
+/* ---- Schedule swap ---- */
+(function(){
+  const O=SW.order,G=SW.games,N=O.length;
+  const short={Ed:'Ed',Josh:'Josh',John:'John',Hannah:'Han',Derrick:'Der',Brett:'Bre',Wayne:'Way',Dawson:'Daw',Bryan:'Bry',Lewis:'Lew',Kyle:'Kyle',Castano:'Cas'};
+  const sh=x=>short[x]||x.slice(0,3), rec=w=>`${w}-${G-w}`, poss=x=>x.endsWith('s')?x+"'":x+"'s";
+  const list=a=>a.length<3?a.join(' or '):a.slice(0,-1).join(', ')+' or '+a[a.length-1];
+  const f1=x=>x.toFixed(1), sg=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+  const heat=w=>{const t=w/G,a=[236,235,230],b=[19,117,63];return `rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*t)).join(',')})`};
+  const by=k=>O.slice().sort((a,b)=>SW[k][b]-SW[k][a]);
+  const ext=(t,f)=>{const v=O.map(y=>SW.grid[t][y]),m=f(...v);return{m,who:O.filter(y=>SW.grid[t][y]===m)}};
+  $('swdek').textContent=`Your scores, someone else's schedule. Every manager's record through Week ${SW.through} if they had played each other manager's schedule.`;
+  const best=by('avg')[0],lucky=by('luck')[0],unl=by('luck')[N-1],kind=by('kindness'),easy=kind.filter(t=>Math.abs(SW.kindness[t]-SW.kindness[kind[0]])<1e-9);
+  const bs=ext(best,Math.max),lw=ext(lucky,Math.min),un=ext(unl,Math.max);
+  $('swnotes').innerHTML=[
+    ['Best scores',`${best}: ${f1(SW.avg[best])} wins`,`On an average schedule. He's ${rec(SW.wins[best])}; with ${list(bs.who.map(poss))} schedule he'd be ${rec(bs.m)}.`],
+    ['Luckiest',`${lucky}: ${sg(SW.luck[lucky])} wins`,`${rec(SW.wins[lucky])} for real, ${f1(SW.avg[lucky])} wins on an average schedule. With ${list(lw.who.map(poss))} schedule: ${rec(lw.m)}.`],
+    ['Unluckiest',`${unl}: ${sg(SW.luck[unl])} wins`,`${rec(SW.wins[unl])} for real. Best case ${rec(un.m)}, with ${list(un.who.map(poss))} schedule.`],
+    ['Easiest schedule',list(easy),`An average manager would go ${f1(SW.kindness[easy[0]])}-${f1(G-SW.kindness[easy[0]])} on ${easy.length>1?'either':'it'}.`]
+  ].map(([k,h,p])=>`<div class="swnote"><em>${k}</em><b>${h}</b><p>${p}</p></div>`).join('');
+  let who=null;try{const v=localStorage.getItem('myteam');if(v!==null&&T[+v])who=T[+v].name}catch(e){}
+  if(!O.includes(who))who='John';
+  const sel=$('swwho');O.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=`${t} (${rec(SW.wins[t])})`;sel.appendChild(o)});
+  function show(t){
+    who=t;sel.value=t;const row=SW.grid[t],sorted=O.slice().sort((a,b)=>row[b]-row[a]||O.indexOf(a)-O.indexOf(b));
+    const own=a=>list(a.map(y=>y===t?'his own':poss(y)));
+    const hi=ext(t,Math.max),lo=ext(t,Math.min),better=O.filter(y=>row[y]>SW.wins[t]).length,worse=O.filter(y=>row[y]<SW.wins[t]).length;
+    $('swlead').innerHTML=`<b>${t}</b> is ${rec(SW.wins[t])}. On an average schedule his scores go <b>${f1(SW.avg[t])}-${f1(G-SW.avg[t])}</b>. Best case <b>${rec(hi.m)}</b> (${own(hi.who)}); worst <b>${rec(lo.m)}</b> (${own(lo.who)}). ${better} schedule${better===1?'':'s'} would have done better, ${worse} worse.`;
+    $('swrows').innerHTML=sorted.map(y=>{const w=row[y];return `<div class="swrow${y===t?' act':''}${w===hi.m&&hi.m!==lo.m?' best':''}${w===lo.m&&hi.m!==lo.m?' worst':''}"><span class="nm">${y===t?'Own':poss(y)}</span><span class="pips" style="grid-template-columns:repeat(${G},1fr)" aria-label="${rec(w)}">${Array.from({length:G},(_,k)=>`<i class="${k<w?'w':''}"></i>`).join('')}</span><span class="rc">${rec(w)}</span></div>`}).join('');
+    document.querySelectorAll('#swheat tbody tr').forEach(r=>r.classList.toggle('sel',r.dataset.t===t));
+  }
+  sel.onchange=()=>show(sel.value);
+  $('swheat').innerHTML=`<thead><tr><th></th>${O.map(y=>`<th scope="col" title="${poss(y)} schedule">${sh(y)}</th>`).join('')}<th class="avg">Avg</th></tr></thead><tbody>`+
+    O.map(x=>`<tr data-t="${x}"><th scope="row">${x}</th>${O.map(y=>{const w=SW.grid[x][y];return `<td class="${x===y?'self':''}" style="background:${heat(w)};color:${w/G>0.55?'#fff':'var(--ink)'}" title="${x} on ${poss(y)} schedule: ${rec(w)}">${w}</td>`}).join('')}<td class="avg">${f1(SW.avg[x])}</td></tr>`).join('')+'</tbody>';
+  document.querySelectorAll('#swheat tbody tr').forEach(r=>r.onclick=()=>{show(r.dataset.t);sel.scrollIntoView({behavior:'smooth',block:'center'})});
+  $('swlegend').innerHTML='Wins&nbsp;'+[0,3,6,9].filter(w=>w<=G).map(w=>`<span style="background:${heat(w)}"></span>${w}`).join(' ');
+  const Lk=by('luck'),mx=Math.max(...O.map(t=>Math.abs(SW.luck[t])));
+  $('swluck').innerHTML=Lk.map(t=>{const v=SW.luck[t],w=Math.abs(v)/mx*50;return `<div class="swbar"><span>${t}</span><span class="tr div"><i style="${v>=0?`left:50%;width:${w}%;background:var(--win)`:`right:50%;width:${w}%;background:var(--lose)`}"></i></span><b>${sg(v)}</b></div>`}).join('');
+  $('swkind').innerHTML=kind.map(t=>{const v=SW.kindness[t];return `<div class="swbar"><span>${t}</span><span class="tr"><i style="left:0;width:${v/G*100}%;background:var(--ink)"></i></span><b>${f1(v)}</b></div>`}).join('');
+  $('swmethod').textContent=`A manager on someone else's schedule faces that schedule's opponent each week, using both teams' real scores. If the schedule would have them play themselves, they face the schedule's owner instead. Through Week ${SW.through}.`;
+  show(who);
+})();
+
+</script>
+</body></html>

@@ -83,7 +83,7 @@ tr.cut td{border-bottom:2px solid var(--accent)}
   <h2>What If</h2>
   <p class="hint">Lock in Week __WK__ winners to see how the odds above would change. Tap <b>Live</b> to undo.</p>
   <div class="games" id="games"></div>
-  <p class="method">How this works: the same model as the Week __PREV__ issue. Each team's Week __WK__ score is its live score plus what ESPN projects for the rest of its lineup, with less uncertainty as fewer points remain. Weeks 11–14 are simulated as before (60,000 seasons per update). Seeding: record, then points for. </p>
+  <p class="method">How this works: the same model as the Week __PREV__ issue. Each team's Week __WK__ score is its live score plus what ESPN projects for the rest of its lineup, with less uncertainty as fewer points remain. Remaining games are simulated as before (60,000 seasons per update). Seeding: record, then points for. </p>
 </main>
 <script>
 __SIM__

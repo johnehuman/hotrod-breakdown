@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="Hot Rod Week 13 Odds Tracker">
-<title>Hot Rod Week 13 Odds Tracker</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="Hot Rod Week 14 Odds Tracker">
+<title>Hot Rod Week 14 Odds Tracker</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Playfair+Display:wght@900&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#f4f3ef;--card:#fff;--ink:#1d1d1f;--muted:#5f6168;--line:#e2e0da;--accent:#c8102e;--win:#13753f;--lose:#b3202a;--stake:#f7e7a6;--stakeline:#e5cf73;--bar:#ecebe6;
@@ -67,14 +67,14 @@ tr.cut td{border-bottom:2px solid var(--accent)}
 </head><body>
 <header class="mast"><div class="gut">
   <div class="kicker"><b>Hot Rod</b> · <a href="/" style="color:inherit">The Breakdown</a> · Odds tracker</div>
-  <h1>Week 13 Odds Tracker</h1>
+  <h1>Week 14 Odds Tracker</h1>
   <div class="status"><span class="live" id="stamp">Connecting…</span><button id="refresh" hidden>Refresh now</button></div>
 </div></header>
 <div class="scen" id="scen" hidden><span id="scentext"></span><button id="reset">Back to live</button></div>
 <main class="gut">
   <div class="banner" id="banner" hidden></div>
   <h2>Biggest Movers</h2>
-  <p class="hint">Change since Thursday's Week 12 issue.</p>
+  <p class="hint">Change since Thursday's Week 13 issue.</p>
   <div class="movers" id="movers"></div>
   <h2>Playoff Odds</h2>
   <p class="hint">Records show where each team lands if every projected winner wins. Top 6 make it; the red line is the cut.</p>
@@ -83,9 +83,9 @@ tr.cut td{border-bottom:2px solid var(--accent)}
   <p class="hint">Seeds 1–2 get a first-round bye.</p>
   <section class="card"><table><thead><tr><th>Manager</th><th>Pre-game</th><th class="nowh">Now</th><th>Move</th></tr></thead><tbody id="byes"></tbody></table></section>
   <h2>What If</h2>
-  <p class="hint">Lock in Week 13 winners to see how the odds above would change. Tap <b>Live</b> to undo.</p>
+  <p class="hint">Lock in Week 14 winners to see how the odds above would change. Tap <b>Live</b> to undo.</p>
   <div class="games" id="games"></div>
-  <p class="method">How this works: the same model as the Week 12 issue. Each team's Week 13 score is its live score plus what ESPN projects for the rest of its lineup, with less uncertainty as fewer points remain. Weeks 11–14 are simulated as before (60,000 seasons per update). Seeding: record, then points for. </p>
+  <p class="method">How this works: the same model as the Week 13 issue. Each team's Week 14 score is its live score plus what ESPN projects for the rest of its lineup, with less uncertainty as fewer points remain. Remaining games are simulated as before (60,000 seasons per update). Seeding: record, then points for. </p>
 </main>
 <script>
 /* ---- odds engine: pure, testable ---- */
@@ -132,8 +132,8 @@ function parseMatchups(S,payload){
 }
 
 
-const S={"keys":["VBB","SM","TH","DD","UD","BF","PH","DZ","BRY","TR","SHOE","DYC"],"mu":[109.887,108.552,108.334,105.857,111.192,106.997,106.675,104.919,101.473,104.726,103.711,103.107],"sd":22.2,"tsd":3.273,"W":[11,9,8,8,8,5,7,4,6,3,3,0],"PF":[1441.1,1379.66,1369.66,1255.72,1501.12,1308.16,1293.32,1212.54,1054.02,1203.66,1157.0,1129.22],"sched":[[[5,3],[10,9],[8,2],[1,6],[7,4],[11,0]],[[3,1],[11,7],[8,9],[10,2],[5,6],[4,0]]],"byName":{"Van Buren Boys":0,"Shooter Mcgavin":1,"Team Human":2,"Double Ds":3,"Uncle D":4,"B-Frizz":5,"Phins 1-16":6,"4th and Dawz":7,"brybrybaggins":8,"Tractorcito":9,"For The Shoe":10,"Disrespect Ya Chick":11},"names":["Ed","Josh","John","Hannah","Derrick","Brett","Wayne","Dawson","Bryan","Lewis","Kyle","Castano"],"prePO":[100.0,100.0,100.0,100.0,100.0,11.0,83.9,0.0,5.1,0.0,0.0,0.0],"preBY":[100.0,56.3,13.1,5.2,25.4,0.0,0.1,0.0,0.0,0.0,0.0,0.0],"week":13};const SERVER="League Loom",TOOL="fantasy_get_matchups";
-const INPUT={league_query:"Hot Rod",season:2026,week:13,live:true,response_format:"json",sport:"NFL"};
+const S={"keys":["VBB","SM","TH","DD","UD","BF","PH","DZ","BRY","TR","SHOE","DYC"],"mu":[101.86,116.69,99.21,96.88,124.66,103.65,108.64,100.05,102.41,75.47,96.5,114.59],"sd":22.2,"tsd":3.273,"W":[11,10,8,8,9,6,7,4,7,4,3,1],"PF":[1548.16,1467.68,1441.46,1372.84,1616.1,1439.72,1379.44,1300.72,1134.14,1284.36,1226.74,1244.52],"sched":[[[3,1],[11,7],[8,9],[10,2],[5,6],[4,0]]],"byName":{"Van Buren Boys":0,"Shooter Mcgavin":1,"Team Human":2,"Double Ds":3,"Uncle D":4,"B-Frizz":5,"Phins 1-16":6,"4th and Dawz":7,"brybrybaggins":8,"Tractorcito":9,"For The Shoe":10,"Disrespect Ya Chick":11},"names":["Ed","Josh","John","Hannah","Derrick","Brett","Wayne","Dawson","Bryan","Lewis","Kyle","Castano"],"prePO":[100.0,100.0,100.0,100.0,100.0,8.5,56.4,0.0,35.1,0.0,0.0,0.0],"preBY":[100.0,79.8,0.0,0.0,20.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"week":14};const SERVER="League Loom",TOOL="fantasy_get_matchups";
+const INPUT={league_query:"Hot Rod",season:2026,week:14,live:true,response_format:"json",sport:"NFL"};
 const $=id=>document.getElementById(id),N=60000,n=S.keys.length;
 const pct=x=>x>=99.95?'>99.9%':x>0&&x<0.05?'<0.1%':x.toFixed(1)+'%';
 const p0=x=>x>=99.5?'>99%':x>0&&x<0.5?'<1%':Math.round(x)+'%';
@@ -175,13 +175,13 @@ function banner(html,btn){const b=$('banner');if(!html){b.hidden=true;return}b.i
 function onData(result){
   const {wk,at,allFinal}=parseMatchups(S,result&&result.payload);
   if(!wk){banner('<b>Live data came back incomplete.</b> Showing the last good numbers.');return}
-  banner(allFinal?'<b>All Week 13 games are final.</b> These are the end-of-week odds, before any stat corrections.':null);
+  banner(allFinal?'<b>All Week 14 games are final.</b> These are the end-of-week odds, before any stat corrections.':null);
   const key=JSON.stringify(wk);stampAt(at||(result.cache&&result.cache.storedAt));
   if(key===lastWk)return;lastWk=key;compute(wk);
 }
 $('games').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;forced[+b.dataset.g]=b.dataset.v||null;compute(curWk)});
 $('reset').onclick=()=>{forced.fill(null);compute(curWk)};
-const SNAP={"matchups": [{"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "brybrybaggins", "livePoints": 80.12, "projectedPoints": 80.12}, "home": {"teamName": "Team Human", "livePoints": 71.8, "projectedPoints": 71.8}}, {"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "Shooter Mcgavin", "livePoints": 88.02, "projectedPoints": 88.02}, "home": {"teamName": "Phins 1-16", "livePoints": 86.12, "projectedPoints": 86.12}}, {"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "4th and Dawz", "livePoints": 88.18, "projectedPoints": 88.18}, "home": {"teamName": "Uncle D ", "livePoints": 114.98, "projectedPoints": 114.98}}, {"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "Disrespect Ya Chick", "livePoints": 115.3, "projectedPoints": 115.3}, "home": {"teamName": "Van Buren Boys", "livePoints": 107.06, "projectedPoints": 107.06}}, {"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "For The Shoe", "livePoints": 69.74, "projectedPoints": 69.74}, "home": {"teamName": "Tractorcito", "livePoints": 80.7, "projectedPoints": 80.7}}, {"scoring": {"fetchedAt": "2026-12-08T04:55:28.889Z"}, "final": true, "away": {"teamName": "B-Frizz", "livePoints": 131.56, "projectedPoints": 131.56}, "home": {"teamName": "Double Ds", "livePoints": 117.12, "projectedPoints": 117.12}}]};
+const SNAP={"matchups": [{"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "Double Ds", "livePoints": 0, "projectedPoints": 96.88}, "home": {"teamName": "Shooter Mcgavin", "livePoints": 0, "projectedPoints": 116.69}}, {"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "Disrespect Ya Chick", "livePoints": 0, "projectedPoints": 114.59}, "home": {"teamName": "4th and Dawz", "livePoints": 0, "projectedPoints": 100.05}}, {"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "brybrybaggins", "livePoints": 0, "projectedPoints": 102.41}, "home": {"teamName": "Tractorcito", "livePoints": 0, "projectedPoints": 75.47}}, {"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "For The Shoe", "livePoints": 0, "projectedPoints": 96.5}, "home": {"teamName": "Team Human", "livePoints": 0, "projectedPoints": 99.21}}, {"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "B-Frizz", "livePoints": 0, "projectedPoints": 103.65}, "home": {"teamName": "Phins 1-16", "livePoints": 0, "projectedPoints": 108.64}}, {"scoring": {"fetchedAt": "2026-12-10T18:35:03.546Z"}, "final": false, "away": {"teamName": "Uncle D ", "livePoints": 0, "projectedPoints": 124.66}, "home": {"teamName": "Van Buren Boys", "livePoints": 0, "projectedPoints": 101.86}}]};
 if(SNAP){const {wk,at}=parseMatchups(S,SNAP);compute(wk);const t=new Date(at),o={timeZone:'America/New_York'};$('stamp').textContent=`Snapshot · ${t.toLocaleTimeString('en-US',{...o,hour:'numeric',minute:'2-digit'})} ET ${t.toLocaleDateString('en-US',{...o,weekday:'short'})}`;$('stamp').className='live';
   document.querySelector('.method').insertAdjacentText('beforeend',' This shared copy is a snapshot; it updates when John posts a new one.')}
 else{compute(null);stampAt(null)}
