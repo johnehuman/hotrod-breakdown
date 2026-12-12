@@ -498,6 +498,7 @@ table.scen{table-layout:fixed;width:100%;min-width:0}table.scen td,table.scen th
       <a href="#standings">Standings</a>
       <a href="#storylines">Storylines</a>
       <a href="#records">Records</a>
+      <a href="#trivia">Trivia</a>
       <a href="#scenario" data-lab="1">Playoff Lab</a>
     </nav></div>
     <div class="pickpill" id="pickpill" hidden><span id="pickcount"></span><button id="reset">Clear picks</button></div>
@@ -621,6 +622,27 @@ table.scen{table-layout:fixed;width:100%;min-width:0}table.scen td,table.scen th
     <h2>Records</h2>
     <div class="recgrid"><div class="recbox"><h3 class="subhead">2026 Records</h3><div class="rec"><span class="rl">High score</span><span class="rv">157.48</span><span class="rw">Brett, Week 9</span></div><div class="rec"><span class="rl">Highest combined</span><span class="rv">301.14</span><span class="rw">Brett over John, Week 9</span></div><div class="rec new"><span class="rl">Lowest winning score</span><span class="rv">80.12 <em>New</em></span><span class="rw">Bryan, Week 13</span></div><div class="rec"><span class="rl">Highest losing score</span><span class="rv">143.66</span><span class="rw">John, Week 9</span></div><div class="rec"><span class="rl">Closest match</span><span class="rv">0.04</span><span class="rw">Ed over Bryan, Week 2</span></div><div class="rec"><span class="rl">Lowest score</span><span class="rv">39.96</span><span class="rw">Bryan, Week 8</span></div><div class="rec new"><span class="rl">Lowest-scoring week</span><span class="rv">1,150.70 <em>New</em></span><span class="rw">Week 13</span></div></div><div class="recbox"><h3 class="subhead">All-Time Records</h3><div class="rec"><span class="rl">High score</span><span class="rv">211.78</span><span class="rw">Lewis, Week 14, 2024</span></div><div class="rec"><span class="rl">Highest combined</span><span class="rv">327.20</span><span class="rw">Lewis over John, Week 14, 2024</span></div><div class="rec"><span class="rl">Lowest winning score</span><span class="rv">57.88</span><span class="rw">Juan, Week 1, 2023</span></div><div class="rec"><span class="rl">Highest losing score</span><span class="rv">150.60</span><span class="rw">Wayne, Week 5, 2021</span></div><div class="rec"><span class="rl">Closest match</span><span class="rv">0.04</span><span class="rw">Ed over Bryan, Week 2, 2026</span></div><div class="rec"><span class="rl">Lowest score</span><span class="rv">39.96</span><span class="rw">Bryan, Week 8, 2026</span></div><div class="rec new"><span class="rl">Most points through 13 weeks</span><span class="rv">1,616.10 <em>New</em></span><span class="rw">Derrick, 2026</span></div><div class="rec"><span class="rl">Most points, regular season</span><span class="rv">1,699.08</span><span class="rw">Wayne, 2025</span></div><div class="rec"><span class="rl">Longest losing streak</span><span class="rv">13</span><span class="rw">Castano, 2025–26 (ended Week 13)</span></div><div class="rec"><span class="rl">Longest losing streak, one season</span><span class="rv">12</span><span class="rw">Castano, 2026</span></div><div class="rec"><span class="rl">Longest winning streak</span><span class="rv">8</span><span class="rw">Ed, 2026 (ended Week 13)</span></div><div class="rec new"><span class="rl">Best start through 13 weeks</span><span class="rv">11-2 <em>New</em></span><span class="rw">Ed, 2026</span></div></div></div>
     <p class="hint" style="text-align:center;max-width:64ch;margin:0 auto">Records exclude ineligible zero-point lineups, a CBS rule from the 2021 season. Castano's win in Week 13 ended both streak records the same afternoon.</p>
+  </section>
+  <section class="view" id="v-trivia" hidden>
+    <h2>League Trivia</h2>
+    <p class="hint">Ten questions from the league archive, 2021–2026. How well do you know the Hot Rod?</p>
+    <style>
+#v-trivia .qz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;max-width:640px;margin:0 auto}
+#v-trivia .qzk{display:flex;justify-content:space-between;font:600 13px var(--body);color:var(--muted);margin-bottom:10px}
+#v-trivia .qzq{font:700 20px/1.3 var(--display);margin:0 0 14px}
+#v-trivia .qzo{display:grid;gap:10px}
+#v-trivia .qzo button{min-height:48px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px/1.3 var(--body);cursor:pointer}
+#v-trivia .qzo button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#v-trivia .qzo button.ok{border-color:#1baf7a;background:#e6f6ef}
+#v-trivia .qzo button.no{border-color:var(--lose);background:var(--pick)}
+#v-trivia .qzo button:disabled{cursor:default}
+#v-trivia .qzx{margin:14px 0 0;font:16px/1.45 var(--body)}
+#v-trivia .qzx b{font-family:var(--display)}
+#v-trivia .qzn{margin-top:14px;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 16px var(--display);cursor:pointer}
+#v-trivia .qzs{text-align:center}#v-trivia .qzs .big{font:800 56px/1 var(--display);color:var(--accent);margin:6px 0}
+#v-trivia .qzbar{height:6px;background:var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden}#v-trivia .qzbar i{display:block;height:100%;background:var(--accent)}
+</style>
+    <div class="qz" id="qz" aria-live="polite"></div>
   </section>
 <section class="view" id="v-scenario" hidden>
     <div class="labtag">Playoff Lab</div>
@@ -1173,7 +1195,7 @@ function initScenario(){
   renderScenarioWeek();scheduleScenario();
 }
 
-const views=['playoffs','rundown','around','stakes','standings','storylines','records','scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];const LAB=['scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];
+const views=['playoffs','rundown','around','stakes','standings','storylines','records','trivia','scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];const LAB=['scenario','rooting','odds','seeds','bracket','points','trend','luck','swap'];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'playoffs';
   views.forEach(x=>{$('v-'+x).hidden=x!==v});
@@ -1248,4 +1270,16 @@ const SW={"through":13,"games":13,"order":["Ed","Josh","Derrick","John","Hannah"
 })();
 
 </script>
+<script>{const QZ=[["Who holds the record for most points in a regular season?", ["Derrick, 2026", "Wayne, 2025", "John, 2024", "Lewis, 2024"], 1, "Wayne scored 1,699.08 in 2025. Derrick has the most ever through 13 weeks (1,616.10) and needs 82.99 in Week 14 to pass it."], ["What's the all-time single-week high score?", ["171.36", "157.48", "199.02", "211.78"], 3, "Lewis scored 211.78 in Week 14 of 2024. That game, against John, is also the highest combined score ever: 327.20."], ["What's the closest game in league history?", ["0.04: Ed over Bryan, 2026", "0.64: Juan over John, 2023", "1.90: Josh over Wayne, 2026", "0.22: Derrick over Kyle, 2022"], 0, "Ed beat Bryan by 0.04 in Week 2 of this season."], ["What's the lowest score in league history (not counting 2021's CBS zero-point lineups)?", ["56.20: Lewis", "57.24: John", "39.96: Bryan", "47.25: Castano"], 2, "Bryan put up 39.96 in Week 8 of 2026."], ["What's Bryan's all-time head-to-head record against John?", ["6-4", "7-3", "8-2", "9-1"], 3, "Bryan is 9-1 after beating John 80.12\u201371.80 in Week 13, the lowest winning score of 2026."], ["What's the longest losing streak in league history?", ["10: Kyle", "11: Lewis", "13: Castano", "12: Dawson"], 2, "Castano lost 13 straight across 2025\u201326. It ended in Week 13 when he beat Ed 115.30\u2013107.06."], ["Which playoff team scored the fewest regular-season points?", ["Derrick, 2021", "Juan, 2023", "Kyle, 2025", "Dawson, 2023"], 1, "Juan made it in 2023 with 1,287.04, nearly 132 fewer than the next-lowest. Bryan would break it if he gets in this year."], ["What's the lowest winning score ever?", ["57.88: Juan over John, 2023", "80.12: Bryan over John, 2026", "74.60: Lewis over Kyle, 2026", "62.10: Ed over Lewis, 2022"], 0, "Juan won 57.88\u201357.24 in Week 1 of 2023. With 115.12 points combined, it's also the lowest-scoring game ever."], ["How many No. 1 seeds have won the championship?", ["0 of 5", "1 of 5", "2 of 5", "3 of 5"], 0, "No. 1 seeds are 0 for 5 in titles, which is bad news for Ed."], ["Who has the longest playoff drought?", ["Kyle", "Castano", "Dawson", "Lewis"], 3, "Lewis has missed four straight seasons, the longest drought in league history, and he's eliminated again this year."]];
+const RANK=[[10,"Commissioner material"],[8,"Ed Tier"],[6,"Playoff team"],[4,"Bubble team"],[2,"Lewis Tier: see you next year"],[0,"Castano Tier (0-12 edition)"]];
+let i=0,sc=0,done=false;const box=document.getElementById('qz');
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function show(){if(i>=QZ.length){const r=RANK.find(x=>sc>=x[0])[1];box.innerHTML='<div class="qzs"><div class="qzk" style="justify-content:center">Final score</div><div class="big">'+sc+' / '+QZ.length+'</div><p class="qzq">'+esc(r)+'</p><button class="qzn" id="qzr">Play again</button></div>';document.getElementById('qzr').onclick=()=>{i=0;sc=0;show()};return}
+const q=QZ[i];done=false;
+box.innerHTML='<div class="qzbar"><i style="width:'+(i/QZ.length*100)+'%"></i></div><div class="qzk"><span>Question '+(i+1)+' of '+QZ.length+'</span><span>Score '+sc+'</span></div><p class="qzq">'+esc(q[0])+'</p><div class="qzo">'+q[1].map((o,k)=>'<button data-k="'+k+'">'+esc(o)+'</button>').join('')+'</div><div id="qzf"></div>';
+box.querySelectorAll('.qzo button').forEach(b=>b.onclick=()=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===q[2];if(ok)sc++;
+box.querySelectorAll('.qzo button').forEach(x=>{x.disabled=true;const kk=+x.dataset.k;if(kk===q[2])x.classList.add('ok');else if(kk===k)x.classList.add('no')});
+document.getElementById('qzf').innerHTML='<p class="qzx"><b>'+(ok?'Correct.':'Not quite.')+'</b> '+esc(q[3])+'</p><button class="qzn" id="qzn">'+(i+1<QZ.length?'Next question':'See your score')+'</button>';
+document.getElementById('qzn').onclick=()=>{i++;show();box.scrollIntoView({block:'start',behavior:'smooth'})}})}
+show()}</script>
 </body></html>
