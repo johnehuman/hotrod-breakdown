@@ -14,4 +14,4 @@
 | 2024 | Dawson (2) | John (1) | Jake | John |
 | 2025 | Wayne (4) | Ed (3) | Bryan | Wayne |
 
-`playoffs_2021_2025.csv` has every bracket game. 2021 is from CBS (`cbs_2021_all_matchups.csv`); 2022–2025 from ESPN, Weeks 15–17. Castano played as Jonathan through 2025.
+`playoffs_2021_2025.csv` has every bracket game (2026 rows are added as games finish, despite the file name). 2022's title game was cancelled after Damar Hamlin's injury; the league voted Castano and Lewis co-champions, so treat that game as no result. 2021 is from CBS (`cbs_2021_all_matchups.csv`); 2022–2025 from ESPN, Weeks 15–17. Castano played as Jonathan through 2025.
